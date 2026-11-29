@@ -29,6 +29,9 @@ src/
   types.ts                     # shared types: Size ("sm"|"md"|"lg"), Variant (11 colors), ButtonOrLinkProps
   components/
     StudioB04Provider/         # NOT a uikit component: provider + context + useDialog (showDialog/hideDialog), exported from src/index.ts
+  components/layout/           # layout components (Masonry), same anatomy as uikit; exported from "@studio_b04/ds/layout" (own Vite entry "layout")
+    index.ts                   # "use client"; `export { default as X } from "./X/X"` + `export * from "./types"`
+    types.ts                   # "use client"; `export * from "./X/X.types"`
   components/uikit/
     index.ts                   # "use client"; `export { default as X } from "./X/X"` (alphabetical)
     types.ts                   # "use client"; `export * from "./X/X.types"` (alphabetical)
@@ -53,7 +56,7 @@ src/
 ```
 
 Path aliases (tsconfig + vite): `$/*` → `src/*`, `$uikit` → `src/components/uikit`, `$utils` → `src/utils`.
-Package exports: `.`, `./uikit`, `./utils`, `./hooks`, `./styles/tokens`, `./styles/reset`, `./styles/tailwind-theme` (built to `dist/styles/*.css`; the sandbox resolves them to `src/styles` through aliases in `.sandbox/vite.config.ts`).
+Package exports: `.`, `./uikit`, `./layout`, `./utils`, `./hooks`, `./styles/tokens`, `./styles/reset`, `./styles/tailwind-theme` (built to `dist/styles/*.css`; the sandbox resolves them to `src/styles` through aliases in `.sandbox/vite.config.ts`).
 Build: Vite lib mode, ES only, `preserveModules`, `vite-plugin-lib-inject-css` (each component's CSS is imported by its JS), `vite-plugin-dts`. Externals: react, react-dom, react/jsx-runtime, clsx.
 
 ## Component anatomy

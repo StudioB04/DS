@@ -22,6 +22,10 @@
       "import": "./dist/uikit.js",
       "types": "./dist/components/uikit/index.d.ts"
     },
+    "./layout": {
+      "import": "./dist/layout.js",
+      "types": "./dist/components/layout/index.d.ts"
+    },
     "./utils": {
       "import": "./dist/utils.js",
       "types": "./dist/utils/index.d.ts"

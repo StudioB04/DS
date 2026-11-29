@@ -99,6 +99,7 @@ export default defineConfig({
       entry: {
         index: resolve(__dirname, "src/index.ts"),
         uikit: resolve(__dirname, "src/components/uikit/index.ts"),
+        layout: resolve(__dirname, "src/components/layout/index.ts"),
         utils: resolve(__dirname, "src/utils/index.ts"),
         hooks: resolve(__dirname, "src/hooks/index.ts"),
         "styles/tokens": resolve(__dirname, "src/styles/themes/tokens.css"),

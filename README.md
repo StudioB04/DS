@@ -48,6 +48,7 @@ npm install @studio_b04/ds
 | Export     | Path in package                        | Description                                      |
 | ---------- | -------------------------------------- | ------------------------------------------------ |
 | Components | `@studio_b04/ds/uikit`                 | React UI components                              |
+| Layout     | `@studio_b04/ds/layout`                | Layout components (`Masonry`)                    |
 | Provider   | `@studio_b04/ds`                       | `StudioB04Provider` and its hooks                |
 | Utils      | `@studio_b04/ds/utils`                 | Helpers for strings, numbers, arrays and the DOM |
 | CSS tokens | `@studio_b04/ds/styles/tokens`         | Design tokens (variables + themes)               |
