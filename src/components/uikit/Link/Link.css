@@ -29,7 +29,7 @@
       content: "";
       position: absolute;
       inset: -0.125em -0.25em;
-      background-color: var(--ds-link-bg_hover);
+      background-color: var(--ds-link-color_hover);
       z-index: -1;
       border-radius: 0.5em;
       opacity: 0;
@@ -48,7 +48,7 @@
       }
 
       &::after {
-        opacity: 1;
+        opacity: 0.05;
         inset: -0.25em -0.5em;
       }
     }
@@ -66,58 +66,49 @@
   .ds-link--variant-neutral {
     --ds-link-color: var(--ds-text-secondary);
     --ds-link-color_hover: var(--ds-text-primary);
-    --ds-link-bg_hover: var(--ds-bg-secondary);
   }
 
   .ds-link--variant-inverse {
     --ds-link-color: var(--ds-text-inverse-secondary);
     --ds-link-color_hover: var(--ds-text-inverse-primary);
-    --ds-link-bg_hover: var(--ds-bg-inverse-secondary);
   }
 
   .ds-link--variant-brand {
     --ds-link-color: var(--ds-text-brand-primary);
     --ds-link-color_hover: var(--ds-bg-brand-solid);
-    --ds-link-bg_hover: var(--ds-bg-brand-primary);
   }
 
   .ds-link--variant-alt {
     --ds-link-color: var(--ds-text-alt-primary);
     --ds-link-color_hover: var(--ds-bg-alt-solid);
-    --ds-link-bg_hover: var(--ds-bg-alt-primary);
   }
 
   .ds-link--variant-green,
   .ds-link--variant-success {
     --ds-link-color: var(--ds-text-green-primary);
     --ds-link-color_hover: var(--ds-bg-green-solid);
-    --ds-link-bg_hover: var(--ds-bg-green-primary);
   }
 
   .ds-link--variant-orange,
   .ds-link--variant-warning {
     --ds-link-color: var(--ds-text-orange-primary);
     --ds-link-color_hover: var(--ds-bg-orange-solid);
-    --ds-link-bg_hover: var(--ds-bg-orange-primary);
   }
 
   .ds-link--variant-red,
   .ds-link--variant-error {
     --ds-link-color: var(--ds-text-red-primary);
     --ds-link-color_hover: var(--ds-bg-red-solid);
-    --ds-link-bg_hover: var(--ds-bg-red-primary);
   }
 
   .ds-link--variant-blue,
   .ds-link--variant-info {
     --ds-link-color: var(--ds-text-blue-primary);
     --ds-link-color_hover: var(--ds-bg-blue-solid);
-    --ds-link-bg_hover: var(--ds-bg-blue-primary);
   }
 
   .ds-link--variant-purple {
     --ds-link-color: var(--ds-text-purple-primary);
     --ds-link-color_hover: var(--ds-bg-purple-solid);
-    --ds-link-bg_hover: var(--ds-bg-purple-primary);
   }
 }
