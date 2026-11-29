@@ -93,7 +93,7 @@
 
   .ds-button--shape-outline {
     border-radius: var(--ds-button-radius);
-    background-color: transparent;
+    background-color: var(--ds-bg-primary);
     box-shadow: inset 0 0 0 var(--ds-size-2px) var(--ds-button-color);
     color: var(--ds-button-color);
   }
