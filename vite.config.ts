@@ -52,8 +52,7 @@ const textExclusion = [
   "src/components/uikit/Loader/loaders/**",
   "**/index.{ts,tsx}",
   "**/types.{ts,tsx}",
-  "vite-env.d.ts",
-  "vitest.d.ts",
+  "*.d.ts",
 ];
 
 export default defineConfig({
@@ -109,7 +108,7 @@ export default defineConfig({
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["react", "react-dom", "react/jsx-runtime", "clsx"],
+      external: ["react", "react-dom", "react/jsx-runtime", "clsx", "grid-lanes-polyfill"],
       plugins: [preserveUseClientDirective()],
       output: {
         dir: "dist",

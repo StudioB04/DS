@@ -81,6 +81,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-sonarjs": "^4.0.3",
+    "eslint-plugin-storybook": "10.6.1",
     "globals": "^15.0.0",
     "husky": "^9.1.7",
     "jsdom": "^26.0.0",
@@ -95,11 +96,11 @@
     "vite-plugin-lib-inject-css": "^2.0.0",
     "vite-tsconfig-paths": "^5.0.0",
     "vitest": "^4.0.0",
-    "vitest-axe": "^0.1.0",
-    "eslint-plugin-storybook": "10.6.1"
+    "vitest-axe": "^0.1.0"
   },
   "dependencies": {
     "clsx": "^2.1.1",
+    "grid-lanes-polyfill": "^1.1.1",
     "lucide-static": "^1.16.0",
     "markdown-to-jsx": "^9.8.2"
   }

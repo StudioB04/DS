@@ -1,8 +1,9 @@
 @layer theme {
   .ds-masonry {
     inline-size: 100%;
-    column-gap: var(--ds-masonry-gap);
+    gap: var(--ds-masonry-gap);
     columns: var(--ds-masonry-column-width);
+    grid-template-columns: repeat(auto-fill, minmax(var(--ds-masonry-column-width), 1fr));
 
     > * {
       margin-block-end: var(--ds-masonry-gap);
@@ -12,8 +13,9 @@
     @supports (display: grid-lanes) {
       display: grid-lanes;
       grid-template-columns: repeat(auto-fill, minmax(min(var(--ds-masonry-column-width), 100%), 1fr));
-      gap: var(--ds-masonry-gap);
       columns: auto;
+      flow-tolerance: 1rem;
+      reading-flow: grid-rows;
 
       > * {
         margin-block-end: 0;

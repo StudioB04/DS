@@ -1,10 +1,21 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { axe } from "vitest-axe";
 
 import Masonry from "./Masonry";
 
+const { cleanup, masonryPolyfill } = vi.hoisted(() => {
+  const cleanup = vi.fn();
+  return { cleanup, masonryPolyfill: vi.fn(() => cleanup) };
+});
+
+vi.mock("./polyfill", () => ({ masonryPolyfill }));
+
 describe("Masonry component", () => {
+  beforeEach(() => {
+    masonryPolyfill.mockReturnValue(cleanup);
+  });
+
   it("should have no accessibility violations", async () => {
     const { container } = render(
       <Masonry>
@@ -63,5 +74,25 @@ describe("Masonry component", () => {
       <Masonry columnWidth="20rem" style={{ "--ds-masonry-column-width": "5rem" } as never} />,
     );
     expect(container.querySelector(".ds-masonry")).toHaveStyle({ "--ds-masonry-column-width": "5rem" });
+  });
+
+  describe("grid-lanes polyfill", () => {
+    it("hands its root element to the polyfill and cleans up on unmount", () => {
+      const { container, unmount } = render(<Masonry />);
+
+      expect(masonryPolyfill).toHaveBeenCalledOnce();
+      expect(masonryPolyfill).toHaveBeenCalledWith(container.querySelector(".ds-masonry"));
+      expect(cleanup).not.toHaveBeenCalled();
+
+      unmount();
+      expect(cleanup).toHaveBeenCalledOnce();
+    });
+
+    it("does not call the polyfill again when its props change", () => {
+      const { rerender } = render(<Masonry gap="sm" />);
+      rerender(<Masonry gap="lg" columnWidth="20rem" />);
+
+      expect(masonryPolyfill).toHaveBeenCalledOnce();
+    });
   });
 });
