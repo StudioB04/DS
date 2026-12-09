@@ -59,7 +59,7 @@ describe("Button component", () => {
   });
 
   it("renders iconOnly mode", () => {
-    const { container } = render(<Button label="Icon" size="md" iconOnly="smile" />);
+    const { container } = render(<Button label="Icon" size="md" iconOnly="face-slightly-smiling" />);
 
     expect(screen.getByRole("button", { name: "Icon" })).toHaveClass("ds-button--icon-only");
     expect(container.querySelector(".ds-button__icon--only")).toBeInTheDocument();
@@ -79,7 +79,7 @@ describe("Button component", () => {
   });
 
   it("renders start and end icons when iconStart and iconEnd are provided", () => {
-    const { container } = render(<Button label="With icons" size="md" iconStart="smile" iconEnd="x" />);
+    const { container } = render(<Button label="With icons" size="md" iconStart="face-slightly-smiling" iconEnd="x" />);
 
     expect(container.querySelector(".ds-button__icon--start")).toBeInTheDocument();
     expect(container.querySelector(".ds-button__icon--end")).toBeInTheDocument();

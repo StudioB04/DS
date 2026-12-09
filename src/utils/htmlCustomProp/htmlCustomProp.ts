@@ -7,7 +7,8 @@ export function setHTMLCustomProp(
   attacheStyleTo: HTMLElement | null = globalThis.document.documentElement,
 ) {
   function updateHTMLCustomProp() {
-    const value = `${(element?.[property] as number | undefined) ?? 0}px`;
+    const measure = element ? (Reflect.get(element, property) as number | undefined) : undefined;
+    const value = `${measure ?? 0}px`;
     attacheStyleTo?.style?.setProperty(name, value);
   }
 

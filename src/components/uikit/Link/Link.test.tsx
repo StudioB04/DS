@@ -35,7 +35,7 @@ describe("Link component", () => {
   });
 
   it("renders start and end icons when provided", () => {
-    const { container } = render(<Link label="Iconic" iconStart="smile" iconEnd="alarm-clock-check" />);
+    const { container } = render(<Link label="Iconic" iconStart="face-slightly-smiling" iconEnd="alarm-clock-check" />);
 
     expect(container.querySelector(".ds-link__icon--start")).toBeInTheDocument();
     expect(container.querySelector(".ds-link__icon--end")).toBeInTheDocument();

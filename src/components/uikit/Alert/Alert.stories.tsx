@@ -85,7 +85,7 @@ export const Persistant: StoryObj<AlertProps> = {
     title: "Maintenance scheduled on Sunday",
     variant: "orange",
     persistant: true,
-    titleSlotStart: <Icon src="triangle-alert" size={20} />,
+    titleSlotStart: <Icon src="triangle-exclamation-point" size={20} />,
   },
 };
 

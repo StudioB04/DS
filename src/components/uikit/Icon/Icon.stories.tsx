@@ -5,7 +5,7 @@ import { LucideIconMap, type IconProps } from "./Icon.types";
 import { Album } from "lucide-static";
 
 const defaultArgs: IconProps = {
-  src: "smile",
+  src: "face-slightly-smiling",
   size: 24,
   fat: false,
 };

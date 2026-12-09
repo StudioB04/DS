@@ -96,7 +96,7 @@ export const WithIconEnd: StoryObj<BadgeProps> = {
     ...defaultArgs,
     variant: "brand",
     type: "plain",
-    iconEnd: "accessibility",
+    iconEnd: "person-wheelchair-mobility",
   },
 };
 
@@ -105,6 +105,6 @@ export const WithIconOnly: StoryObj<BadgeProps> = {
     ...defaultArgs,
     variant: "brand",
     type: "plain",
-    iconOnly: "accessibility",
+    iconOnly: "person-wheelchair-mobility",
   },
 };
