@@ -6,7 +6,6 @@ const defaultArgs: CounterProps = {
   value: 100,
   prefix: "",
   suffix: "",
-  variant: "neutral",
 };
 
 const FontSizeDecorator: Decorator = (Story) => (
@@ -23,7 +22,7 @@ export default {
     docs: {
       description: {
         component:
-          "Displays a number, with an optional `prefix` and `suffix` (a currency, a unit, a sign…). The text takes the color of the `variant`.\n\nThe number is formatted with `Intl.NumberFormat`, using the `locale` prop, otherwise the language of the page (the `lang` attribute of `<html>`), otherwise the language of the browser (`1,234,567` in English, `1 234 567` in French). The size of the text is inherited: set `font-size` on the Counter, or on one of its parents, to change it.",
+          "Displays a number, with an optional `prefix` and `suffix` (a currency, a unit, a sign…).\n\nThe number is formatted with `Intl.NumberFormat`, using the `locale` prop, otherwise the language of the page (the `lang` attribute of `<html>`), otherwise the language of the browser (`1,234,567` in English, `1 234 567` in French). The size of the text is inherited: set `font-size` on the Counter, or on one of its parents, to change it.",
       },
     },
   },
@@ -51,34 +50,11 @@ export default {
       description:
         "The language used to format the number, as a BCP 47 tag (`en-US`, `fr-FR`, `de-DE`…). By default, the language of the page (the `lang` attribute of `<html>`), or the language of the browser when the page has none. With server rendering, set it explicitly: the server cannot know the language of the browser, so the text could differ once hydrated.",
     },
-    variant: {
-      control: "select",
-      options: [
-        "neutral",
-        "brand",
-        "alt",
-        "green",
-        "success",
-        "red",
-        "error",
-        "orange",
-        "warning",
-        "blue",
-        "info",
-        "purple",
-        "inverse",
-      ],
-      description: "The color variant of the text.",
-    },
   },
 };
 
 export const Default: StoryObj<CounterProps> = {
   args: { ...defaultArgs },
-};
-
-export const Variant: StoryObj<CounterProps> = {
-  args: { ...defaultArgs, variant: "brand" },
 };
 
 export const Prefix: StoryObj<CounterProps> = {

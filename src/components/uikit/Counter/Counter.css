@@ -4,6 +4,7 @@
     align-items: baseline;
     gap: 0.1em;
     font-variant-numeric: tabular-nums;
+    letter-spacing: -0.0625em;
     color: var(--ds-counter-color);
     font-weight: var(--ds-font-weight-extrabold);
     font-size: inherit;
