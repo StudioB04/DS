@@ -2,49 +2,61 @@
   .ds-counter {
     display: inline-flex;
     align-items: baseline;
-    gap: var(--ds-spacing-2xs);
-    font-weight: var(--ds-font-weight-semibold);
+    gap: 0.1em;
     font-variant-numeric: tabular-nums;
     color: var(--ds-counter-color);
+    font-weight: var(--ds-font-weight-extrabold);
+    font-size: inherit;
+
+    .ds-counter__prefix,
+    .ds-counter__suffix {
+      font-size: 0.85em;
+    }
   }
 
-  .ds-counter--variant-neutral {
-    --ds-counter-color: var(--ds-text-primary);
+  .ds-counter__value {
+    position: relative;
+    display: inline-flex;
   }
 
-  .ds-counter--variant-brand {
-    --ds-counter-color: var(--ds-text-brand-primary);
+  .ds-counter__text {
+    position: absolute;
+    white-space: nowrap;
+    clip-path: inset(50%);
   }
 
-  .ds-counter--variant-alt {
-    --ds-counter-color: var(--ds-text-alt-primary);
+  .ds-counter__cells {
+    display: inline-flex;
   }
 
-  .ds-counter--variant-green,
-  .ds-counter--variant-success {
-    --ds-counter-color: var(--ds-text-green-primary);
+  .ds-counter__digit,
+  .ds-counter__char {
+    display: inline-flex;
+    overflow: clip;
+    block-size: 1lh;
   }
 
-  .ds-counter--variant-red,
-  .ds-counter--variant-error {
-    --ds-counter-color: var(--ds-text-red-primary);
+  .ds-counter__digit::before {
+    content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4";
+    white-space: pre;
+    translate: 0 calc(var(--ds-counter-digit) * -1lh);
+    animation: ds-counter-roll calc(2 * var(--ds-transition-delay-slow))
+      calc(var(--ds-counter-rank) * var(--ds-transition-delay-regular)) ease-out backwards;
+    animation-play-state: paused;
   }
 
-  .ds-counter--variant-orange,
-  .ds-counter--variant-warning {
-    --ds-counter-color: var(--ds-text-orange-primary);
+  .ds-counter--visible .ds-counter__digit::before {
+    animation-play-state: running;
   }
 
-  .ds-counter--variant-blue,
-  .ds-counter--variant-info {
-    --ds-counter-color: var(--ds-text-blue-primary);
+  .ds-counter__char::before {
+    content: attr(data-char);
+    white-space: pre;
   }
 
-  .ds-counter--variant-purple {
-    --ds-counter-color: var(--ds-text-purple-primary);
-  }
-
-  .ds-counter--variant-inverse {
-    --ds-counter-color: var(--ds-text-inverse-primary);
+  @keyframes ds-counter-roll {
+    from {
+      translate: 0 0;
+    }
   }
 }
