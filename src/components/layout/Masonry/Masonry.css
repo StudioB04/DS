@@ -1,5 +1,10 @@
 @layer theme {
   .ds-masonry {
+    container-type: inline-size;
+    container-name: masonry;
+    position: relative;
+    isolation: isolate;
+    position: relative;
     inline-size: 100%;
     gap: var(--ds-masonry-gap);
     columns: var(--ds-masonry-column-width);

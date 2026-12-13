@@ -5,6 +5,7 @@ export * from "./Alert/Alert.types";
 export * from "./Badge/Badge.types";
 export * from "./Breadcrumb/Breadcrumb.types";
 export * from "./Button/Button.types";
+export * from "./Counter/Counter.types";
 export * from "./Divider/Divider.types";
 export * from "./Dialog/Dialog.types";
 export * from "./Icon/Icon.types";

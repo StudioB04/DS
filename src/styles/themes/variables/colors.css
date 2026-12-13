@@ -1,19 +1,19 @@
 :root {
   --ds-color-white: #fefefe;
-  --ds-color-black: #090909;
+  --ds-color-black: #020202;
 
   /* --- Gray --- */
-  --ds-color-gray-50: #f9fafb;
-  --ds-color-gray-100: #f3f4f6;
-  --ds-color-gray-200: #e5e7eb;
-  --ds-color-gray-300: #d1d5db;
-  --ds-color-gray-400: #9ba3b0;
-  --ds-color-gray-500: #6a7281;
-  --ds-color-gray-600: #576475;
-  --ds-color-gray-700: #364152;
-  --ds-color-gray-800: #1e2938;
-  --ds-color-gray-900: #101828;
-  --ds-color-gray-950: #030712;
+  --ds-color-gray-50: #f6f7f9;
+  --ds-color-gray-100: #f0f1f4;
+  --ds-color-gray-200: #e2e4e9;
+  --ds-color-gray-300: #ced2d9;
+  --ds-color-gray-400: #98a0ae;
+  --ds-color-gray-500: #68707e;
+  --ds-color-gray-600: #556272;
+  --ds-color-gray-700: #343f4f;
+  --ds-color-gray-800: #1c2735;
+  --ds-color-gray-900: #0f1624;
+  --ds-color-gray-950: #02050e;
 
   /* --- Teal --- */
   --ds-color-teal-50: #f0fdfa;

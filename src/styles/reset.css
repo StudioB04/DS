@@ -30,12 +30,12 @@ body {
   line-height: 1.35rem;
   line-height: inherit;
   font-family: var(--ds-font-family-sans, system-ui, sans-serif);
-  color: var(--ds-text-primary, #111827);
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   max-inline-size: 100dvw;
-  background-color: var(--ds-bg-primary, #ffffff);
   overflow-x: clip;
+  color: var(--ds-text-primary, #090909);
+  background-color: var(--ds-bg-primary, #fefefe);
 }
 
 img,
@@ -62,6 +62,7 @@ h4,
 h5,
 h6 {
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 button {

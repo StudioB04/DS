@@ -1,0 +1,160 @@
+@layer theme {
+  .ds-block {
+    container-type: inline-size;
+    container-name: block;
+    position: relative;
+    isolation: isolate;
+    position: relative;
+    inline-size: 100%;
+    color: var(--ds-text-primary);
+    border-radius: var(--ds-block-radius);
+    background-color: var(--ds-bg-primary);
+    border: var(--ds-border-primary-1px);
+    box-shadow: var(--ds-block-shadow);
+
+    .ds-block__header {
+      padding: var(--ds-block-padding);
+      display: grid;
+      gap: calc(var(--ds-block-header-gap) / 2) var(--ds-block-header-gap);
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        "icon headerSlot"
+        "title title"
+        "description description";
+      border-start-start-radius: inherit;
+      border-start-end-radius: inherit;
+
+      &:has(+ .ds-block__body) {
+        padding-block-end: 0;
+      }
+
+      .ds-block__header__icon {
+        grid-area: icon;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        padding: calc(var(--ds-block-header-gap) * 0.85);
+        color: var(--ds-block-icon-color);
+        background-color: var(--ds-block-icon-background-color);
+        border-radius: calc(var(--ds-block-radius) * 0.85);
+        border: var(--ds-block-icon-border-color) solid var(--ds-size-1px);
+        inline-size: auto;
+        margin-block-end: calc(var(--ds-block-header-gap) / 2);
+      }
+
+      .ds-block__header__slot {
+        grid-area: headerSlot;
+        display: flex;
+        align-items: start;
+        justify-content: end;
+      }
+
+      .ds-block__header__title {
+        grid-area: title;
+        font-size: var(--ds-block-header-title-font-size);
+        line-height: 1.35;
+        font-weight: var(--ds-font-weight-extrabold);
+      }
+
+      .ds-block__header__description {
+        grid-area: description;
+        color: var(--ds-text-tertiary);
+      }
+    }
+
+    .ds-block__body {
+      padding: var(--ds-block-padding);
+    }
+
+    .ds-block__footer {
+      padding: var(--ds-block-padding);
+      border-block-start: var(--ds-border-primary-1px);
+      border-end-start-radius: inherit;
+      border-end-end-radius: inherit;
+    }
+  }
+
+  /* SIZES */
+  .ds-block--size-sm {
+    --ds-block-padding: var(--ds-spacing-xl);
+    --ds-block-radius: var(--ds-radius-lg);
+    --ds-block-shadow: var(--ds-box-shadow-2xs);
+    --ds-block-header-gap: var(--ds-spacing-md);
+    --ds-block-header-title-font-size: var(--ds-font-size-title-xs);
+  }
+
+  .ds-block--size-md {
+    --ds-block-padding: var(--ds-spacing-2xl);
+    --ds-block-radius: var(--ds-radius-xl);
+    --ds-block-shadow: var(--ds-box-shadow-xs);
+    --ds-block-header-gap: var(--ds-spacing-lg);
+    --ds-block-header-title-font-size: var(--ds-font-size-title-sm);
+  }
+
+  .ds-block--size-lg {
+    --ds-block-padding: var(--ds-spacing-4xl);
+    --ds-block-radius: var(--ds-radius-2xl);
+    --ds-block-shadow: var(sm);
+    --ds-block-header-gap: var(--ds-spacing-xl);
+    --ds-block-header-title-font-size: var(--ds-font-size-title-md);
+  }
+
+  /* VARIANTS */
+  .ds-block--variant-neutral {
+    --ds-block-icon-color: var(--ds-text-primary);
+    --ds-block-icon-background-color: var(--ds-bg-tertiary);
+    --ds-block-icon-border-color: var(--ds-border-primary);
+  }
+
+  .ds-block--variant-brand {
+    --ds-block-icon-color: var(--ds-text-brand-primary);
+    --ds-block-icon-background-color: var(--ds-bg-brand-primary);
+    --ds-block-icon-border-color: var(--ds-border-brand-secondary);
+  }
+
+  .ds-block--variant-alt {
+    --ds-block-icon-color: var(--ds-text-alt-primary);
+    --ds-block-icon-background-color: var(--ds-bg-alt-primary);
+    --ds-block-icon-border-color: var(--ds-border-alt-primary);
+  }
+
+  .ds-block--variant-green,
+  .ds-block--variant-success {
+    --ds-block-icon-color: var(--ds-text-green-primary);
+    --ds-block-icon-background-color: var(--ds-bg-green-primary);
+    --ds-block-icon-border-color: var(--ds-border-green-primary);
+  }
+
+  .ds-block--variant-red,
+  .ds-block--variant-error {
+    --ds-block-icon-color: var(--ds-text-red-primary);
+    --ds-block-icon-background-color: var(--ds-bg-red-primary);
+    --ds-block-icon-border-color: var(--ds-border-red-primary);
+  }
+
+  .ds-block--variant-orange,
+  .ds-block--variant-warning {
+    --ds-block-icon-color: var(--ds-text-orange-primary);
+    --ds-block-icon-background-color: var(--ds-bg-orange-primary);
+    --ds-block-icon-border-color: var(--ds-border-orange-primary);
+  }
+
+  .ds-block--variant-blue,
+  .ds-block--variant-info {
+    --ds-block-icon-color: var(--ds-text-blue-primary);
+    --ds-block-icon-background-color: var(--ds-bg-blue-primary);
+    --ds-block-icon-border-color: var(--ds-border-blue-primary);
+  }
+
+  .ds-block--variant-purple {
+    --ds-block-icon-color: var(--ds-text-purple-primary);
+    --ds-block-icon-background-color: var(--ds-bg-purple-primary);
+    --ds-block-icon-border-color: var(--ds-border-purple-primary);
+  }
+
+  .ds-block--variant-inverse {
+    --ds-block-icon-color: var(--ds-text-inverse-primary);
+    --ds-block-icon-background-color: var(--ds-bg-inverse-secondary);
+    --ds-block-icon-border-color: var(--ds-border-inverse-primary);
+  }
+}

@@ -29,7 +29,7 @@ src/
   types.ts                     # shared types: Size ("sm"|"md"|"lg"), Variant (11 colors), ButtonOrLinkProps
   components/
     StudioB04Provider/         # NOT a uikit component: provider + context + useDialog (showDialog/hideDialog), exported from src/index.ts
-  components/layout/           # layout components (Masonry), same anatomy as uikit; exported from "@studio_b04/ds/layout" (own Vite entry "layout")
+  components/layout/           # layout components (Block, Masonry), same anatomy as uikit; exported from "@studio_b04/ds/layout" (own Vite entry "layout")
     index.ts                   # "use client"; `export { default as X } from "./X/X"` + `export * from "./types"`
     types.ts                   # "use client"; `export * from "./X/X.types"`
   components/uikit/

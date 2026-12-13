@@ -14,14 +14,14 @@
 @layer project {
   body {
     font-family: var(--ds-font-family-sans);
-    background-color: var(--ds-bg-primary);
     color: var(--ds-text-primary);
+    background-color: var(--ds-bg-secondary);
     min-height: 100dvh;
   }
 
   .sbdocs-preview.sbdocs-preview {
     color: var(--ds-text-primary);
-    background-color: var(--ds-bg-primary);
+    background-color: var(--ds-bg-secondary);
   }
 
   #storybook-root:not([hidden="true"]) {
@@ -32,5 +32,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+
+  .sb-main-padded #storybook-root:not([hidden="true"]) {
+    min-block-size: calc(100dvh - 2rem);
   }
 }

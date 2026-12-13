@@ -1,0 +1,50 @@
+@layer theme {
+  .ds-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--ds-spacing-2xs);
+    font-weight: var(--ds-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    color: var(--ds-counter-color);
+  }
+
+  .ds-counter--variant-neutral {
+    --ds-counter-color: var(--ds-text-primary);
+  }
+
+  .ds-counter--variant-brand {
+    --ds-counter-color: var(--ds-text-brand-primary);
+  }
+
+  .ds-counter--variant-alt {
+    --ds-counter-color: var(--ds-text-alt-primary);
+  }
+
+  .ds-counter--variant-green,
+  .ds-counter--variant-success {
+    --ds-counter-color: var(--ds-text-green-primary);
+  }
+
+  .ds-counter--variant-red,
+  .ds-counter--variant-error {
+    --ds-counter-color: var(--ds-text-red-primary);
+  }
+
+  .ds-counter--variant-orange,
+  .ds-counter--variant-warning {
+    --ds-counter-color: var(--ds-text-orange-primary);
+  }
+
+  .ds-counter--variant-blue,
+  .ds-counter--variant-info {
+    --ds-counter-color: var(--ds-text-blue-primary);
+  }
+
+  .ds-counter--variant-purple {
+    --ds-counter-color: var(--ds-text-purple-primary);
+  }
+
+  .ds-counter--variant-inverse {
+    --ds-counter-color: var(--ds-text-inverse-primary);
+  }
+}
