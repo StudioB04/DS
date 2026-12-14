@@ -1,0 +1,200 @@
+@layer theme {
+  @property --ds-timeline-fit {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+  }
+
+  .ds-timeline {
+    container-type: inline-size;
+    container-name: timeline;
+    position: relative;
+    isolation: isolate;
+    position: relative;
+    inline-size: 100%;
+    inline-size: 100%;
+
+    .ds-timeline__list {
+      display: flex;
+      flex-direction: var(--ds-timeline-direction);
+      gap: var(--ds-timeline-gap);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: ds-timeline-step;
+    }
+
+    .ds-timeline__item {
+      position: relative;
+      display: grid;
+      grid-template-areas: var(--ds-timeline-item-areas);
+      grid-template-columns: var(--ds-timeline-item-columns);
+      align-content: start;
+      gap: var(--ds-spacing-lg);
+      flex: 1 1 0;
+      min-inline-size: 0;
+      counter-increment: ds-timeline-step;
+
+      &:not(:last-child)::before {
+        content: "";
+        position: absolute;
+        inset-block: var(--ds-timeline-line-inset-block);
+        inset-inline: var(--ds-timeline-line-inset-inline);
+        inline-size: var(--ds-timeline-line-inline-size);
+        block-size: var(--ds-timeline-line-block-size);
+        background-color: var(--ds-border-primary);
+      }
+    }
+
+    .ds-timeline__marker {
+      grid-area: marker;
+      display: grid;
+      place-items: center;
+      inline-size: var(--ds-timeline-marker-size);
+      block-size: var(--ds-timeline-marker-size);
+      border-radius: var(--ds-radius-full);
+      font-size: calc(var(--ds-timeline-marker-size) / 2);
+      font-weight: var(--ds-font-weight-bold);
+      color: var(--ds-timeline-marker-color);
+      background-color: var(--ds-timeline-marker-background-color);
+      border: var(--ds-size-1px) solid var(--ds-timeline-border-color, transparent);
+
+      &:empty::before {
+        content: counter(ds-timeline-step);
+      }
+    }
+
+    .ds-timeline__icon {
+      inline-size: 1em;
+      block-size: 1em;
+    }
+
+    .ds-timeline__body {
+      grid-area: body;
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-spacing-sm);
+      min-inline-size: 0;
+    }
+
+    .ds-timeline__title {
+      margin-block-start: var(--ds-timeline-title-offset);
+      font-size: var(--ds-font-size-text-lg);
+      font-weight: var(--ds-font-weight-bold);
+      color: var(--ds-text-primary);
+    }
+
+    .ds-timeline__description {
+      font-size: var(--ds-font-size-text-md);
+      color: var(--ds-text-tertiary);
+    }
+  }
+
+  /* ##### VARIANTS ##### */
+  .ds-timeline--variant-neutral {
+    --ds-timeline-marker-color: var(--ds-text-secondary);
+    --ds-timeline-marker-background-color: var(--ds-bg-tertiary);
+    --ds-timeline-border-color: var(--ds-border-primary);
+  }
+
+  .ds-timeline--variant-inverse {
+    --ds-timeline-marker-color: var(--ds-text-inverse-secondary);
+    --ds-timeline-marker-background-color: var(--ds-bg-inverse-tertiary);
+  }
+
+  .ds-timeline--variant-brand {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-brand-solid);
+  }
+
+  .ds-timeline--variant-alt {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-alt-solid);
+  }
+
+  .ds-timeline--variant-green,
+  .ds-timeline--variant-success {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-green-solid_hover);
+  }
+
+  .ds-timeline--variant-red,
+  .ds-timeline--variant-error {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-red-solid_hover);
+  }
+
+  .ds-timeline--variant-orange,
+  .ds-timeline--variant-warning {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-orange-solid_hover);
+  }
+
+  .ds-timeline--variant-blue,
+  .ds-timeline--variant-info {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-blue-solid_hover);
+  }
+
+  .ds-timeline--variant-purple {
+    --ds-timeline-marker-color: var(--ds-text-inverse-primary);
+    --ds-timeline-marker-background-color: var(--ds-bg-purple-solid_hover);
+  }
+
+  /* ##### ORIENTATION ##### */
+  .ds-timeline {
+    --ds-timeline-marker-size: var(--ds-size-40px);
+    --ds-timeline-line-size: var(--ds-size-1px);
+    --ds-timeline-line-gap: var(--ds-spacing-md);
+    --ds-timeline-item-min-size: 10rem;
+    --ds-timeline-horizontal-gap: var(--ds-spacing-4xl);
+
+    .ds-timeline__list {
+      --ds-timeline-direction: column;
+      --ds-timeline-title-offset: calc((var(--ds-timeline-marker-size) - 1lh) / 2);
+      --ds-timeline-gap: var(--ds-spacing-6xl);
+      --ds-timeline-item-areas: "marker body";
+      --ds-timeline-item-columns: auto 1fr;
+      --ds-timeline-line-inset-block: calc(var(--ds-timeline-marker-size) + var(--ds-timeline-line-gap))
+        calc(var(--ds-timeline-line-gap) - var(--ds-timeline-gap));
+      --ds-timeline-line-inset-inline: calc((var(--ds-timeline-marker-size) - var(--ds-timeline-line-size)) / 2) auto;
+      --ds-timeline-line-inline-size: var(--ds-timeline-line-size);
+      --ds-timeline-line-block-size: auto;
+    }
+  }
+
+  .ds-timeline--orientation-horizontal {
+    --ds-timeline-fit: 1px;
+  }
+
+  .ds-timeline--orientation-vertical {
+    --ds-timeline-fit: 0px;
+  }
+
+  .ds-timeline--orientation-auto .ds-timeline__inner {
+    --ds-timeline-fit: clamp(
+      0px,
+      (
+          100cqi - var(--ds-timeline-count) * var(--ds-timeline-item-min-size) - (var(--ds-timeline-count) - 1) *
+            var(--ds-timeline-horizontal-gap)
+        ) *
+        9999,
+      1px
+    );
+  }
+
+  @container style(--ds-timeline-fit: 1px) {
+    .ds-timeline .ds-timeline__list {
+      --ds-timeline-direction: row;
+      --ds-timeline-title-offset: 0px;
+      --ds-timeline-gap: var(--ds-timeline-horizontal-gap);
+      --ds-timeline-item-areas: "marker" "body";
+      --ds-timeline-item-columns: 1fr;
+      --ds-timeline-line-inset-block: calc((var(--ds-timeline-marker-size) - var(--ds-timeline-line-size)) / 2) auto;
+      --ds-timeline-line-inset-inline: calc(var(--ds-timeline-marker-size) + var(--ds-timeline-line-gap))
+        calc(var(--ds-timeline-line-gap) - var(--ds-timeline-gap));
+      --ds-timeline-line-inline-size: auto;
+      --ds-timeline-line-block-size: var(--ds-timeline-line-size);
+    }
+  }
+}
