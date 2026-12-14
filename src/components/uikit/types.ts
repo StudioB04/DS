@@ -17,3 +17,4 @@ export * from "./Notification/Notification.types";
 export * from "./Skeleton/Skeleton.types";
 export * from "./SkipLink/SkipLink.types";
 export * from "./Slider/Slider.types";
+export * from "./Tooltip/Tooltip.types";
