@@ -40,17 +40,38 @@ export const formItemDecorators = [
     createElement("div", { style: { inlineSize: "30rem", maxInlineSize: "100dvw" } }, createElement(Story)),
 ];
 
-export function formItemStories<T extends FormItemFieldProps>(defaultArgs: T) {
-  const story = (args: Partial<FormItemFieldProps> = {}) => ({ args: { ...defaultArgs, ...args } });
+function formatProp(name: string, value: unknown): string | undefined {
+  if (value === undefined || value === "" || value === false) return undefined;
+  if (value === true) return name;
+  if (typeof value === "string") return `${name}="${value.replace(/"/g, "&quot;")}"`;
+  if (typeof value === "function") return `${name}={() => {}}`;
+  return `${name}={${JSON.stringify(value)}}`;
+}
+
+function toJsx(component: string, storyName: string, args: object) {
+  const props = Object.entries(args)
+    .map(([name, value]) => formatProp(name, value))
+    .filter((prop): prop is string => prop !== undefined);
+  const element = props.length
+    ? `<${component}\n${props.map((prop) => `    ${prop}`).join("\n")}\n  />`
+    : `<${component} />`;
+  return `import { ${component} } from "@studio_b04/ds/form";\n\nconst ${storyName} = () => (\n  ${element}\n);`;
+}
+
+export function formItemStories<T extends FormItemFieldProps>(defaultArgs: T, component: string) {
+  const story = (storyName: string, args: Partial<FormItemFieldProps> = {}) => {
+    const merged = { ...defaultArgs, ...args };
+    return { args: merged, parameters: { docs: { source: { code: toJsx(component, storyName, merged) } } } };
+  };
 
   return {
-    Default: story(),
-    Standalone: story({ invisibleLabel: true, helpMessage: undefined }),
-    WithError: story({ error: true }),
-    WithSuccess: story({ success: true }),
-    Disabled: story({ disabled: true }),
-    InvisibleLabel: story({ invisibleLabel: true }),
-    WithLabelHelper: story({ labelHelper: "(optional)" }),
-    WithTooltip: story({ tooltip: "Lorem ipsum **dolor** sit amet" }),
+    Default: story("Default"),
+    Standalone: story("Standalone", { invisibleLabel: true, helpMessage: undefined }),
+    WithError: story("WithError", { error: true }),
+    WithSuccess: story("WithSuccess", { success: true }),
+    Disabled: story("Disabled", { disabled: true }),
+    InvisibleLabel: story("InvisibleLabel", { invisibleLabel: true }),
+    WithLabelHelper: story("WithLabelHelper", { labelHelper: "(optional)" }),
+    WithTooltip: story("WithTooltip", { tooltip: "Lorem ipsum **dolor** sit amet" }),
   };
 }

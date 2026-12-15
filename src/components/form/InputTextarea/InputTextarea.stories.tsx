@@ -36,7 +36,7 @@ export default {
   },
 };
 
-const stories = formItemStories(defaultArgs);
+const stories = formItemStories(defaultArgs, "InputTextarea");
 
 export const Default = stories.Default;
 export const Standalone = stories.Standalone;
@@ -47,9 +47,13 @@ export const InvisibleLabel = stories.InvisibleLabel;
 export const WithLabelHelper = stories.WithLabelHelper;
 export const WithTooltip = stories.WithTooltip;
 
-export const SingleRow: StoryObj<InputTextareaProps> = { args: { ...defaultArgs, rows: 1 } };
+export const SingleRow: StoryObj<InputTextareaProps> = {
+  args: { ...defaultArgs, rows: 1 },
+};
 
-export const WithMaxLength: StoryObj<InputTextareaProps> = { args: { ...defaultArgs, maxLength: 120 } };
+export const WithMaxLength: StoryObj<InputTextareaProps> = {
+  args: { ...defaultArgs, maxLength: 120 },
+};
 
 export const OverMaxLength: StoryObj<InputTextareaProps> = {
   args: { ...defaultArgs, maxLength: 20, defaultValue: "This text is longer than the limit" },

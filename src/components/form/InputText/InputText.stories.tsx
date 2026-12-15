@@ -44,7 +44,7 @@ export default {
   },
 };
 
-const stories = formItemStories(defaultArgs);
+const stories = formItemStories(defaultArgs, "InputText");
 
 export const Default = stories.Default;
 export const Standalone = stories.Standalone;

@@ -46,7 +46,7 @@ export default {
   },
 };
 
-const stories = formItemStories(defaultArgs);
+const stories = formItemStories(defaultArgs, "InputPassword");
 
 export const Default = stories.Default;
 export const Standalone = stories.Standalone;
