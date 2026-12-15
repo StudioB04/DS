@@ -1,0 +1,139 @@
+@layer theme {
+  .ds-form-item__inner:has(.ds-input-select) {
+    anchor-name: --ds-input-select;
+    anchor-scope: --ds-input-select;
+
+    .ds-form-item__inner__field:has(.ds-input-select__placeholder:checked) {
+      color: var(--ds-form-item-placeholder);
+    }
+  }
+
+  .ds-input-select {
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  @supports (appearance: base-select) {
+    .ds-input-select,
+    .ds-input-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .ds-input-select {
+      display: flex;
+      align-items: center;
+      gap: var(--ds-form-item-input-padding);
+      block-size: 100%;
+      padding-block: 0;
+      border: 0;
+      text-align: start;
+
+      &::picker-icon {
+        content: "";
+        flex-shrink: 0;
+        margin-inline-start: auto;
+        block-size: 1.25em;
+        inline-size: 1.25em;
+        background-color: var(--ds-form-item-color);
+        opacity: 0.75;
+        mask: var(--ds-input-select-chevron) center / contain no-repeat;
+        transition: rotate var(--ds-transition-regular);
+      }
+
+      &:open::picker-icon {
+        rotate: -180deg;
+      }
+
+      &::picker(select) {
+        position-anchor: --ds-input-select;
+        position-area: block-end;
+        position-try-order: normal;
+        position-try-fallbacks: flip-block;
+        inline-size: anchor-size(inline);
+        max-block-size: min(18rem, 50dvh);
+        margin-block: var(--ds-spacing-sm);
+        padding: var(--ds-spacing-sm);
+        color: var(--ds-text-primary);
+        font-weight: var(--ds-font-weight-semibold);
+        background-color: var(--ds-bg-primary);
+        border: var(--ds-border-primary-1px);
+        border-radius: var(--ds-form-item-input-border-radius);
+        box-shadow: var(--ds-box-shadow-lg);
+        opacity: 1;
+        transition:
+          opacity var(--ds-transition-regular),
+          overlay var(--ds-transition-regular) allow-discrete,
+          display var(--ds-transition-regular) allow-discrete;
+
+        @starting-style {
+          opacity: 0;
+        }
+      }
+
+      selectedcontent {
+        display: flex;
+        align-items: center;
+        gap: var(--ds-spacing-md);
+        min-inline-size: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+
+      optgroup {
+        color: var(--ds-text-tertiary);
+        font-size: 0.875em;
+        padding-block: var(--ds-spacing-md);
+
+        option {
+          margin-inline-start: var(--ds-spacing-md);
+        }
+      }
+
+      option {
+        display: flex;
+        align-items: center;
+        gap: var(--ds-spacing-md);
+        padding: var(--ds-spacing-md);
+        color: var(--ds-text-primary);
+        font-size: var(--ds-form-item-input-font-size);
+        font-weight: var(--ds-font-weight-semibold);
+        border-radius: calc(var(--ds-form-item-input-border-radius) / 2);
+        cursor: pointer;
+
+        &:not(:last-of-type) {
+          margin-block-end: var(--ds-spacing-2xs);
+        }
+
+        &[hidden] {
+          display: none;
+        }
+
+        &:is(:hover, :focus-visible) {
+          background-color: var(--ds-bg-tertiary);
+        }
+
+        &:checked {
+          color: var(--ds-text-brand-primary);
+          background-color: var(--ds-bg-brand-primary);
+        }
+
+        &:disabled {
+          color: var(--ds-text-placeholder);
+          cursor: not-allowed;
+        }
+
+        &::checkmark {
+          content: "";
+          order: 1;
+          flex-shrink: 0;
+          margin-inline-start: auto;
+          block-size: 1.25em;
+          inline-size: 1.25em;
+          background-color: var(--ds-form-item-color);
+          mask: var(--ds-input-select-check) center / contain no-repeat;
+        }
+      }
+    }
+  }
+}

@@ -36,6 +36,12 @@ body {
   overflow-x: clip;
   color: var(--ds-text-primary, #090909);
   background-color: var(--ds-bg-primary, #fefefe);
+  user-select: text;
+
+  ::selection {
+    color: var(--ds-text-inverse-primary, #090909);
+    background-color: var(--ds-bg-brand-solid, #fefefe);
+  }
 }
 
 img,

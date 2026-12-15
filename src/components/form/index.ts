@@ -3,5 +3,6 @@
 export { default as InputText } from "./InputText/InputText";
 export { default as InputPassword } from "./InputPassword/InputPassword";
 export { default as InputTextarea } from "./InputTextarea/InputTextarea";
+export { default as InputSelect } from "./InputSelect/InputSelect";
 
 export * from "./types";

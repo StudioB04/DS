@@ -1,5 +1,5 @@
-import { createElement } from "react";
-import type { FC } from "react";
+import { Children, Fragment, createElement, isValidElement } from "react";
+import type { FC, ReactElement, ReactNode } from "react";
 import type { ArgTypes } from "@storybook/react-vite";
 import type { IconProps } from "$uikit";
 import type { FormItemFieldProps } from "./FormItem.types";
@@ -40,21 +40,74 @@ export const formItemDecorators = [
     createElement("div", { style: { inlineSize: "30rem", maxInlineSize: "100dvw" } }, createElement(Story)),
 ];
 
+interface JsxPart {
+  text: boolean;
+  code: string;
+}
+
+const INLINE_MAX_LENGTH = 80;
+
 function formatProp(name: string, value: unknown): string | undefined {
-  if (value === undefined || value === "" || value === false) return undefined;
+  if (value === undefined || value === false) return undefined;
   if (value === true) return name;
   if (typeof value === "string") return `${name}="${value.replace(/"/g, "&quot;")}"`;
   if (typeof value === "function") return `${name}={() => {}}`;
   return `${name}={${JSON.stringify(value)}}`;
 }
 
-function toJsx(component: string, storyName: string, args: object) {
-  const props = Object.entries(args)
+function formatProps(props: object) {
+  return Object.entries(props)
     .map(([name, value]) => formatProp(name, value))
     .filter((prop): prop is string => prop !== undefined);
-  const element = props.length
-    ? `<${component}\n${props.map((prop) => `    ${prop}`).join("\n")}\n  />`
-    : `<${component} />`;
+}
+
+function elementName(type: ReactElement["type"]) {
+  if (typeof type === "string") return type;
+  const component = type as { displayName?: string; name?: string };
+  return component.displayName ?? component.name ?? "Component";
+}
+
+function textCode(text: string) {
+  return /[{}<>]/.test(text) ? `{${JSON.stringify(text)}}` : text;
+}
+
+function partsBody(parts: JsxPart[]) {
+  const codes = parts.map((part) => part.code);
+  return parts.some((part) => part.text) ? codes.join("").trim() : codes.join("\n");
+}
+
+function toParts(node: ReactNode): JsxPart[] {
+  return Children.toArray(node).flatMap((child): JsxPart[] => {
+    if (typeof child === "string" || typeof child === "number" || typeof child === "bigint") {
+      return [{ text: true, code: textCode(String(child)) }];
+    }
+    if (!isValidElement<Record<string, unknown>>(child)) return [];
+    if (child.type === Fragment) return toParts(child.props.children as ReactNode);
+    return [{ text: false, code: elementToJsx(child) }];
+  });
+}
+
+function elementToJsx({ type, props }: ReactElement<Record<string, unknown>>): string {
+  const { children, ...restProps } = props;
+  const name = elementName(type);
+  const opening = [name, ...formatProps(restProps)].join(" ");
+  const parts = toParts(children as ReactNode);
+  if (parts.length === 0) return `<${opening} />`;
+  const inline = `<${opening}>${parts.map((part) => part.code).join("")}</${name}>`;
+  if (!inline.includes("\n") && inline.length <= INLINE_MAX_LENGTH) return inline;
+  return `<${opening}>\n${partsBody(parts).replace(/^/gm, "  ")}\n</${name}>`;
+}
+
+function toJsx(component: string, storyName: string, args: object) {
+  const { children, ...restArgs } = args as Record<string, unknown>;
+  const props = formatProps(Object.fromEntries(Object.entries(restArgs).filter(([, value]) => value !== "")));
+  const parts = toParts(children as ReactNode);
+  const opening = props.length
+    ? `<${component}\n${props.map((prop) => `    ${prop}`).join("\n")}\n  `
+    : `<${component}`;
+  const element = parts.length
+    ? `${opening}>\n${partsBody(parts).replace(/^/gm, "    ")}\n  </${component}>`
+    : `${opening}${props.length ? "" : " "}/>`;
   return `import { ${component} } from "@studio_b04/ds/form";\n\nconst ${storyName} = () => (\n  ${element}\n);`;
 }
 
@@ -70,7 +123,6 @@ export function formItemStories<T extends FormItemFieldProps>(defaultArgs: T, co
     WithError: story("WithError", { error: true }),
     WithSuccess: story("WithSuccess", { success: true }),
     Disabled: story("Disabled", { disabled: true }),
-    InvisibleLabel: story("InvisibleLabel", { invisibleLabel: true }),
     WithLabelHelper: story("WithLabelHelper", { labelHelper: "(optional)" }),
     WithTooltip: story("WithTooltip", { tooltip: "Lorem ipsum **dolor** sit amet" }),
   };

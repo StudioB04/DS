@@ -1,5 +1,11 @@
 import type { Size } from "$/types";
-import type { HTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import type {
+  HTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 import type { IconProps } from "$uikit";
 
 export interface FormItemFieldProps {
@@ -27,4 +33,10 @@ export type CustomInputType = Omit<InputHTMLAttributes<HTMLInputElement>, "child
   FormItemFieldProps;
 
 export type CustomTextareaType = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "children" | "disabled"> &
+  FormItemFieldProps;
+
+export type CustomSelectType = Omit<
+  SelectHTMLAttributes<HTMLSelectElement>,
+  "children" | "disabled" | "multiple" | "size"
+> &
   FormItemFieldProps;

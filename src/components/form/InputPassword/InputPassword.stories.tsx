@@ -53,7 +53,6 @@ export const Standalone = stories.Standalone;
 export const WithError = stories.WithError;
 export const WithSuccess = stories.WithSuccess;
 export const Disabled = stories.Disabled;
-export const InvisibleLabel = stories.InvisibleLabel;
 export const WithLabelHelper = stories.WithLabelHelper;
 export const WithTooltip = stories.WithTooltip;
 

@@ -11,6 +11,7 @@ const defaultArgs: FocusTrapProps = {
       <div style={{ display: "flex", gap: 16, marginBlock: 16 }}>
         <Button variant="neutral" label="Inside focustrap" />
         <Button variant="neutral" label="Inside focustrap" />
+        <Button variant="neutral" label="Inside focustrap" />
       </div>
     </div>
   ),

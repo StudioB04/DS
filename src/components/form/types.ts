@@ -3,3 +3,4 @@
 export * from "./InputText/InputText.types";
 export * from "./InputPassword/InputPassword.types";
 export * from "./InputTextarea/InputTextarea.types";
+export * from "./InputSelect/InputSelect.types";
