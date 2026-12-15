@@ -1,5 +1,5 @@
 import type { Size } from "$/types";
-import type { HTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+import type { HTMLAttributes, InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import type { IconProps } from "$uikit";
 
 export interface FormItemFieldProps {
@@ -24,4 +24,7 @@ export interface FormItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
 }
 
 export type CustomInputType = Omit<InputHTMLAttributes<HTMLInputElement>, "children" | "type" | "size" | "disabled"> &
+  FormItemFieldProps;
+
+export type CustomTextareaType = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "children" | "disabled"> &
   FormItemFieldProps;

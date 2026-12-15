@@ -77,6 +77,7 @@
         display: flex;
         align-items: center;
         gap: var(--ds-form-item-input-padding);
+        position: relative;
 
         :is(input, textarea, select) {
           inline-size: 100%;

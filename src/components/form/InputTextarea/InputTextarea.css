@@ -1,0 +1,38 @@
+@layer theme {
+  .ds-form-item .ds-form-item__inner:has(.ds-input-textarea) {
+    padding: 0;
+    block-size: auto;
+    min-block-size: var(--ds-form-item-input-height);
+  }
+
+  .ds-input-textarea {
+    display: block;
+    resize: vertical;
+    font-family: inherit;
+    line-height: 1.35;
+    padding-block: round(down, (var(--ds-form-item-input-height) - 2 * var(--ds-size-1px) - 1lh) / 2, 1px);
+    padding-inline: var(--ds-form-item-input-padding);
+
+    &:disabled {
+      resize: none;
+    }
+  }
+
+  .ds-input-textarea__counter {
+    position: absolute;
+    padding: var(--ds-size-2px);
+    inset-block-end: 0;
+    inset-inline-end: var(--ds-size-10px);
+    background-color: var(--ds-form-item-background-color);
+    pointer-events: none;
+    font-size: 0.625em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    font-weight: var(--ds-font-weight-semibold);
+    color: var(--ds-text-tertiary);
+  }
+
+  .ds-input-textarea__counter--exceeded {
+    color: var(--ds-text-error);
+  }
+}
