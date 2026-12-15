@@ -51,7 +51,7 @@ src/
     base.css                   # body colors, focus-visible ring, print, [popover]
     styles.stories.tsx         # Storybook "Foundations/Colors" page (palette + semantic tokens, swatches read from the live CSS)
     tailwind-theme.css         # Tailwind 4 @theme mapping (var(--ds-*) references; only the container widths are literal rem values) → export "./styles/tailwind-theme"
-.storybook/                    # Storybook 10; theme toolbar sets data-ds-theme on <html>; decorators wrap every story in StudioB04Provider
+.storybook/                    # Storybook 11; theme toolbar sets data-ds-theme on <html>; decorators wrap every story in StudioB04Provider
 .sandbox/                      # self-contained dev playground with its OWN package.json/node_modules, never shipped
                                # excluded from root ESLint + tsconfig.eslint.json; `npm run typecheck` inside it
   vite.config.ts               # sandbox Vite config (root = .sandbox, aliases → ../src)

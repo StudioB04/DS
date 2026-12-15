@@ -312,7 +312,7 @@ npm run prettier:fix
 | ---------------------------- | ------------------------------------------ |
 | Vite + `vite-plugin-dts`     | Library build + type declarations          |
 | `vite-plugin-lib-inject-css` | Per-component CSS injection                |
-| Storybook 10                 | Component documentation                    |
+| Storybook 11                 | Component documentation                    |
 | Vitest + Testing Library     | Unit & accessibility tests                 |
 | ESLint + typescript-eslint   | Linting                                    |
 | Prettier                     | Formatting                                 |

@@ -45,6 +45,7 @@ export function formItemStories<T extends FormItemFieldProps>(defaultArgs: T) {
 
   return {
     Default: story(),
+    Standalone: story({ invisibleLabel: true, helpMessage: undefined }),
     WithError: story({ error: true }),
     WithSuccess: story({ success: true }),
     Disabled: story({ disabled: true }),

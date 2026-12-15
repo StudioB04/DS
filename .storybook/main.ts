@@ -23,9 +23,9 @@ const config: StorybookConfig = {
   },
 
   features: {
-    experimentalReview: true,
-    experimentalDocgenServer: true,
+    docgenServer: true,
   },
+  storySorts: [{ order: ["Introduction", "Foundations", "Utils", "Components"] }],
 };
 
 export default config;

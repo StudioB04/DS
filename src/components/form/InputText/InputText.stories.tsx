@@ -47,6 +47,7 @@ export default {
 const stories = formItemStories(defaultArgs);
 
 export const Default = stories.Default;
+export const Standalone = stories.Standalone;
 export const WithError = stories.WithError;
 export const WithSuccess = stories.WithSuccess;
 export const Disabled = stories.Disabled;

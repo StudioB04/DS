@@ -5,7 +5,6 @@ export const globalTypes = {
   theme: {
     name: "Theme",
     description: "Set color scheme",
-    defaultValue: "light",
     toolbar: {
       items: [
         { value: "light", title: "Light", icon: "sun" },
@@ -17,15 +16,12 @@ export const globalTypes = {
   },
 };
 
+export const initialGlobals = { theme: "light" };
+
 const preview: Preview = {
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
-    options: {
-      storySort: {
-        order: ["Introduction", "Foundations", "Utils", "Components"],
-      },
-    },
     controls: {
       expanded: true,
       exclude: ["children"],

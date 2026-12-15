@@ -7,7 +7,7 @@ import Markdown from "$uikit/Markdown/Markdown";
 import type { TooltipProps } from "./Tooltip.types";
 
 import "./Tooltip.css";
-import { Icon } from "$uikit";
+import Icon from "$uikit/Icon/Icon";
 
 export default function Tooltip({
   title,

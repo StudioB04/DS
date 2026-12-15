@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import FormItem from "$form/FormItem/FormItem";
 import { splitFormItemProps } from "$form/FormItem/FormItem.utils";
 import type { InputPasswordProps } from "./InputPassword.types";
-import { Icon } from "$uikit";
+import Icon from "$uikit/Icon/Icon";
 
 import "./InputPassword.css";
 
