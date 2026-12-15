@@ -3,6 +3,8 @@ import type { FormItemFieldProps, FormItemProps } from "./FormItem.types";
 const formItemKeys = [
   "size",
   "label",
+  "labelHelper",
+  "tooltip",
   "invisibleLabel",
   "helpMessage",
   "error",
@@ -10,8 +12,6 @@ const formItemKeys = [
   "success",
   "successMessage",
   "disabled",
-  "iconStart",
-  "iconEnd",
   "className",
   "style",
 ] as const satisfies readonly (keyof FormItemFieldProps | "className" | "style")[];

@@ -19,6 +19,23 @@
       color: var(--ds-text-secondary);
       font-weight: var(--ds-font-weight-bold);
       font-size: var(--ds-form-item-font-size);
+      display: flex;
+      align-items: center;
+      gap: 0.5ch;
+
+      .ds-form-item__label__helper {
+        font-size: 0.875em;
+        font-weight: var(--ds-font-weight-regular);
+        color: var(--ds-text-tertiary);
+      }
+
+      .ds-form-item__label__tooltip {
+        .ds-form-item__label__tooltip__icon {
+          block-size: 1em;
+          inline-size: 1em;
+          color: var(--ds-text-tertiary);
+        }
+      }
     }
 
     .ds-form-item__inner {
@@ -36,11 +53,11 @@
       border-radius: var(--ds-form-item-input-border-radius);
       block-size: var(--ds-form-item-input-height);
 
-      &:not(:has(:disabled)):is(:hover, :focus-within) {
+      &:has(.ds-form-item__inner__field :is(input, textarea, select):is(:hover, :focus-visible)) {
         box-shadow: inset 0 0 0 var(--ds-size-1px) var(--ds-form-item-border-color);
       }
 
-      &:is(:focus-within) {
+      &:has(.ds-form-item__inner__field :is(input, textarea, select):focus-visible) {
         outline-style: solid;
         outline-width: var(--ds-focus-ring-size);
         outline-offset: var(--ds-focus-ring-size);
@@ -49,13 +66,17 @@
 
       .ds-form-item__inner__icon {
         flex-shrink: 0;
-        block-size: 1.25em;
-        inline-size: 1.25em;
+        block-size: 1.5em;
+        inline-size: 1.5em;
         color: inherit;
+        opacity: 0.75;
       }
 
       .ds-form-item__inner__field {
         flex-grow: 1;
+        display: flex;
+        align-items: center;
+        gap: var(--ds-form-item-input-padding);
 
         :is(input, textarea, select) {
           inline-size: 100%;

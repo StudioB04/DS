@@ -56,7 +56,7 @@ describe("InputText component", () => {
     const input = screen.getByLabelText("Email");
 
     expect(input.id).not.toBe("");
-    expect(screen.getByText("Email")).toHaveAttribute("for", input.id);
+    expect(screen.getByText("Email").closest("label")).toHaveAttribute("for", input.id);
   });
 
   it("uses the id when provided", () => {
@@ -159,6 +159,20 @@ describe("InputText component", () => {
     expect(item).not.toHaveClass("ds-form-item--success");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(input).toHaveAccessibleDescription("Help");
+  });
+
+  it("renders the label helper next to the label", () => {
+    const { container } = render(<InputText label="Email" labelHelper="(optional)" />);
+
+    expect(container.querySelector("label .ds-form-item__label__helper")).toHaveTextContent("(optional)");
+    expect(screen.getByLabelText(/Email/)).toBeInTheDocument();
+  });
+
+  it("renders the tooltip next to the label", () => {
+    const { container } = render(<InputText label="Email" tooltip="More info" />);
+
+    expect(container.querySelector("label .ds-form-item__label__tooltip")).toBeInTheDocument();
+    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent("More info");
   });
 
   it("names the input with aria-label when the label is invisible", () => {

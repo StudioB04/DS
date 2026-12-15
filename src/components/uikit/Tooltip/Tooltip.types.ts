@@ -7,5 +7,5 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLSpanElement>, "con
   content?: ReactNode;
   position?: TooltipPosition;
   clickToOpen?: boolean;
-  children: ReactNode;
+  children?: ReactNode;
 }

@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import Icon from "$uikit/Icon/Icon";
 import Markdown from "$uikit/Markdown/Markdown";
+import Tooltip from "$uikit/Tooltip/Tooltip";
 import type { FormItemProps } from "./FormItem.types";
 
 import "./FormItem.css";
@@ -11,6 +12,8 @@ export default function FormItem({
   id,
   size = "md",
   label,
+  labelHelper,
+  tooltip,
   invisibleLabel,
   helpMessage,
   error,
@@ -45,7 +48,19 @@ export default function FormItem({
     >
       {!invisibleLabel && (
         <label htmlFor={id} className="ds-form-item__label">
-          {label}
+          <Markdown inline>{label}</Markdown>
+
+          {labelHelper && (
+            <Markdown inline className="ds-form-item__label__helper">
+              {labelHelper}
+            </Markdown>
+          )}
+
+          {tooltip && (
+            <Tooltip className="ds-form-item__label__tooltip" title={tooltip} position="top">
+              <Icon src="info" className="ds-form-item__label__tooltip__icon" />
+            </Tooltip>
+          )}
         </label>
       )}
 

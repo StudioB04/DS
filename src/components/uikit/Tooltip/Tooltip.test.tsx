@@ -55,6 +55,12 @@ describe("Tooltip component", () => {
     );
   });
 
+  it("renders an info icon when there are no children", () => {
+    const { container } = render(<Tooltip title="Title" />);
+
+    expect(container.querySelector(".ds-tooltip > .ds-icon")).toBeInTheDocument();
+  });
+
   it("renders a manual popover with the tooltip role", () => {
     const { container } = renderTooltip();
     const popover = container.querySelector(".ds-tooltip__popover");

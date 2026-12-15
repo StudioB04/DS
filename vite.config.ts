@@ -48,6 +48,7 @@ const textExclusion = [
   "src/setup-tests.ts",
   "src/components/**/*.{css,scss,less}",
   "src/**/*.stories.{ts,tsx}",
+  "src/**/*.stories.utils.ts",
   "src/components/**/*.types.{ts,tsx}",
   "src/components/uikit/Loader/loaders/**",
   "**/index.{ts,tsx}",

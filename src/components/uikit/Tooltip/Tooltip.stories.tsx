@@ -111,6 +111,10 @@ export const Default: StoryObj<TooltipProps> = {
   args: { ...defaultArgs },
 };
 
+export const WithoutChildren: StoryObj<TooltipProps> = {
+  args: { ...defaultArgs, children: undefined },
+};
+
 export const ClickToOpen: StoryObj<TooltipProps> = {
   args: { ...defaultArgs, clickToOpen: true, children: <Button label="Click me !" /> },
 };

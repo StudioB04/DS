@@ -7,6 +7,7 @@ import Markdown from "$uikit/Markdown/Markdown";
 import type { TooltipProps } from "./Tooltip.types";
 
 import "./Tooltip.css";
+import { Icon } from "$uikit";
 
 export default function Tooltip({
   title,
@@ -71,7 +72,7 @@ export default function Tooltip({
       aria-describedby={id}
       {...restProps}
     >
-      {children}
+      {children ?? <Icon src="info" size={16} />}
       <span ref={popoverRef} id={id} role="tooltip" popover="manual" className="ds-tooltip__popover">
         <Markdown inline allowTags={["strong", "em", "br"]} className="ds-tooltip__title">
           {title}

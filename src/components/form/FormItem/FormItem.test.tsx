@@ -98,6 +98,53 @@ describe("FormItem component", () => {
     expect(screen.getByLabelText("Email")).toHaveAttribute("id", "field");
   });
 
+  it("renders the label helper inside the label, with markdown", () => {
+    const { container } = renderItem({ labelHelper: "(*optional*)" });
+
+    const helper = container.querySelector("label .ds-form-item__label__helper");
+
+    expect(helper).toBeInTheDocument();
+    expect(helper?.querySelector("em")).toHaveTextContent("optional");
+    expect(screen.getByLabelText(/Email/)).toHaveAttribute("id", "field");
+  });
+
+  it("renders no label helper by default", () => {
+    const { container } = renderItem();
+
+    expect(container.querySelector(".ds-form-item__label__helper")).not.toBeInTheDocument();
+  });
+
+  it("does not render the label helper when invisibleLabel is set", () => {
+    const { container } = renderItem({ labelHelper: "(optional)", invisibleLabel: true });
+
+    expect(container.querySelector(".ds-form-item__label__helper")).not.toBeInTheDocument();
+    expect(screen.queryByText("(optional)")).not.toBeInTheDocument();
+  });
+
+  it("renders the tooltip inside the label", () => {
+    const { container } = renderItem({ tooltip: "More *info*" });
+
+    const tooltip = container.querySelector("label .ds-form-item__label__tooltip");
+
+    expect(tooltip).toBeInTheDocument();
+    expect(tooltip?.querySelector(".ds-form-item__label__tooltip__icon")).toBeInTheDocument();
+    expect(screen.getByRole("tooltip", { hidden: true })).toHaveTextContent("More info");
+  });
+
+  it("renders no tooltip by default", () => {
+    const { container } = renderItem();
+
+    expect(container.querySelector(".ds-form-item__label__tooltip")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
+  });
+
+  it("does not render the tooltip when invisibleLabel is set", () => {
+    const { container } = renderItem({ tooltip: "More info", invisibleLabel: true });
+
+    expect(container.querySelector(".ds-form-item__label__tooltip")).not.toBeInTheDocument();
+    expect(screen.queryByRole("tooltip", { hidden: true })).not.toBeInTheDocument();
+  });
+
   it("does not render the label when invisibleLabel is set", () => {
     const { container } = renderItem({ invisibleLabel: true });
 

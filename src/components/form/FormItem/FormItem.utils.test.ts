@@ -7,6 +7,8 @@ describe("splitFormItemProps", () => {
 
     const [formItemProps, fieldProps] = splitFormItemProps({
       label: "Label",
+      labelHelper: "(optional)",
+      tooltip: "Tooltip",
       size: "lg",
       invisibleLabel: true,
       helpMessage: "Help",
@@ -15,8 +17,6 @@ describe("splitFormItemProps", () => {
       success: true,
       successMessage: "Success",
       disabled: true,
-      iconStart: "mail",
-      iconEnd: "search",
       className: "custom",
       style,
       name: "email",
@@ -25,6 +25,8 @@ describe("splitFormItemProps", () => {
 
     expect(formItemProps).toEqual({
       label: "Label",
+      labelHelper: "(optional)",
+      tooltip: "Tooltip",
       size: "lg",
       invisibleLabel: true,
       helpMessage: "Help",
@@ -33,8 +35,6 @@ describe("splitFormItemProps", () => {
       success: true,
       successMessage: "Success",
       disabled: true,
-      iconStart: "mail",
-      iconEnd: "search",
       className: "custom",
       style,
     });

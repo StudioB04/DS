@@ -5,6 +5,8 @@ import type { IconProps } from "$uikit";
 export interface FormItemFieldProps {
   size?: Size;
   label: string;
+  labelHelper?: string;
+  tooltip?: string;
   invisibleLabel?: boolean;
   helpMessage?: string;
   error?: boolean;
@@ -12,12 +14,12 @@ export interface FormItemFieldProps {
   success?: boolean;
   successMessage?: string;
   disabled?: boolean;
-  iconStart?: IconProps["src"];
-  iconEnd?: IconProps["src"];
 }
 
 export interface FormItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "children">, FormItemFieldProps {
   id: string;
+  iconStart?: IconProps["src"];
+  iconEnd?: IconProps["src"];
   children: ReactNode;
 }
 
