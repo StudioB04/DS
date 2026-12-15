@@ -1,0 +1,161 @@
+@layer theme {
+  .ds-form-item {
+    --ds-form-item-color: var(--ds-text-primary);
+    --ds-form-item-message-color: var(--ds-text-tertiary);
+    --ds-form-item-placeholder: var(--ds-text-placeholder);
+    --ds-form-item-border-color: var(--ds-border-primary);
+    --ds-form-item-background-color: var(--ds-bg-primary);
+
+    container-type: inline-size;
+    container-name: form-item;
+    isolation: isolate;
+    position: relative;
+    inline-size: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--ds-form-item-gap);
+
+    .ds-form-item__label {
+      color: var(--ds-text-secondary);
+      font-weight: var(--ds-font-weight-bold);
+      font-size: var(--ds-form-item-font-size);
+    }
+
+    .ds-form-item__inner {
+      inline-size: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: var(--ds-form-item-input-padding);
+      padding-inline: var(--ds-form-item-input-padding);
+      font-size: var(--ds-form-item-input-font-size);
+      font-weight: var(--ds-font-weight-semibold);
+      color: var(--ds-form-item-color);
+      background-color: var(--ds-form-item-background-color);
+      border: var(--ds-size-1px) solid var(--ds-form-item-border-color);
+      border-radius: var(--ds-form-item-input-border-radius);
+      block-size: var(--ds-form-item-input-height);
+
+      &:not(:has(:disabled)):is(:hover, :focus-within) {
+        box-shadow: inset 0 0 0 var(--ds-size-1px) var(--ds-form-item-border-color);
+      }
+
+      &:is(:focus-within) {
+        outline-style: solid;
+        outline-width: var(--ds-focus-ring-size);
+        outline-offset: var(--ds-focus-ring-size);
+        outline-color: var(--ds-focus-ring-color);
+      }
+
+      .ds-form-item__inner__icon {
+        flex-shrink: 0;
+        block-size: 1.25em;
+        inline-size: 1.25em;
+        color: inherit;
+      }
+
+      .ds-form-item__inner__field {
+        flex-grow: 1;
+
+        :is(input, textarea, select) {
+          inline-size: 100%;
+          background-color: inherit;
+          color: inherit;
+          font-size: inherit;
+          font-weight: inherit;
+
+          &:disabled {
+            cursor: not-allowed;
+            pointer-events: none;
+          }
+
+          &::placeholder {
+            color: var(--ds-form-item-placeholder);
+          }
+
+          &:focus-visible {
+            outline: none;
+          }
+        }
+
+        :is([type="radio"], [type="checkbox"]) {
+          inline-size: auto;
+        }
+      }
+    }
+
+    .ds-form-item__message {
+      display: flex;
+      align-items: start;
+      gap: var(--ds-spacing-xs);
+      color: var(--ds-form-item-message-color);
+      font-size: var(--ds-font-size-text-sm);
+      font-weight: var(--ds-font-weight-semibold);
+
+      .ds-form-item__message__icon {
+        flex-shrink: 0;
+        block-size: 1.25em;
+        inline-size: 1.25em;
+        margin-block-start: calc((1lh - 1.25em) / 2);
+      }
+    }
+  }
+
+  /* SIZES */
+  .ds-form-item--size-sm {
+    --ds-form-item-gap: var(--ds-spacing-sm);
+    --ds-form-item-font-size: var(--ds-font-size-text-sm);
+    --ds-form-item-input-border-radius: var(--ds-radius-md);
+    --ds-form-item-input-height: var(--ds-size-40px);
+    --ds-form-item-input-font-size: var(--ds-font-size-text-sm);
+    --ds-form-item-input-padding: var(--ds-spacing-lg);
+  }
+
+  .ds-form-item--size-md {
+    --ds-form-item-gap: var(--ds-spacing-md);
+    --ds-form-item-font-size: var(--ds-font-size-text-md);
+    --ds-form-item-input-border-radius: var(--ds-radius-lg);
+    --ds-form-item-input-height: var(--ds-size-48px);
+    --ds-form-item-input-font-size: var(--ds-font-size-text-md);
+    --ds-form-item-input-padding: var(--ds-spacing-xl);
+  }
+
+  .ds-form-item--size-lg {
+    --ds-form-item-gap: var(--ds-spacing-lg);
+    --ds-form-item-font-size: var(--ds-font-size-text-lg);
+    --ds-form-item-input-border-radius: var(--ds-radius-xl);
+    --ds-form-item-input-height: var(--ds-size-56px);
+    --ds-form-item-input-font-size: var(--ds-font-size-text-lg);
+    --ds-form-item-input-padding: var(--ds-spacing-2xl);
+  }
+
+  /* STATUS */
+  .ds-form-item--disabled {
+    --ds-form-item-color: var(--ds-text-tertiary);
+    --ds-form-item-placeholder: var(--ds-text-placeholder);
+    --ds-form-item-border-color: var(--ds-border-primary);
+    --ds-form-item-background-color: var(--ds-bg-tertiary);
+  }
+
+  .ds-form-item--error {
+    --ds-form-item-color: var(--ds-text-error);
+    --ds-form-item-message-color: var(--ds-text-error);
+    --ds-form-item-placeholder: light-dark(
+      color-mix(in srgb, var(--ds-text-error) 25%, var(--ds-text-placeholder)),
+      color-mix(in srgb, var(--ds-text-error) 25%, var(--ds-text-placeholder))
+    );
+    --ds-form-item-border-color: var(--ds-border-error-primary);
+    --ds-form-item-background-color: var(--ds-bg-error-primary);
+  }
+
+  .ds-form-item--success {
+    --ds-form-item-color: var(--ds-text-success);
+    --ds-form-item-message-color: var(--ds-text-success);
+    --ds-form-item-placeholder: light-dark(
+      color-mix(in srgb, var(--ds-text-success) 25%, var(--ds-text-placeholder)),
+      color-mix(in srgb, var(--ds-text-success) 25%, var(--ds-text-placeholder))
+    );
+    --ds-form-item-border-color: var(--ds-border-success-primary);
+    --ds-form-item-background-color: var(--ds-bg-success-primary);
+  }
+}

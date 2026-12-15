@@ -26,6 +26,10 @@
       "import": "./dist/layout.js",
       "types": "./dist/components/layout/index.d.ts"
     },
+    "./form": {
+      "import": "./dist/form.js",
+      "types": "./dist/components/form/index.d.ts"
+    },
     "./utils": {
       "import": "./dist/utils.js",
       "types": "./dist/utils/index.d.ts"

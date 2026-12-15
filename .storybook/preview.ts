@@ -28,7 +28,7 @@ const preview: Preview = {
     },
     controls: {
       expanded: true,
-      exclude: ["id", "className", "style", "children", "defaultValue", "ref", "slot", "slotStart", "slotEnd"],
+      exclude: ["children"],
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,

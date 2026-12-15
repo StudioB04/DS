@@ -20,6 +20,10 @@
     "paths": {
       "$uikit": ["./src/components/uikit"],
       "$uikit/*": ["./src/components/uikit/*"],
+      "$layout": ["./src/components/layout"],
+      "$layout/*": ["./src/components/layout/*"],
+      "$form": ["./src/components/form"],
+      "$form/*": ["./src/components/form/*"],
       "$utils": ["./src/utils"],
       "$utils/*": ["./src/utils/*"],
       "$/*": ["./src/*"]

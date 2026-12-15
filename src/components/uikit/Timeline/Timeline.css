@@ -10,8 +10,6 @@
     container-name: timeline;
     position: relative;
     isolation: isolate;
-    position: relative;
-    inline-size: 100%;
     inline-size: 100%;
 
     .ds-timeline__list {
