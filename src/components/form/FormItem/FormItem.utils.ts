@@ -1,3 +1,5 @@
+import { useState } from "react";
+import type { ChangeEvent, ChangeEventHandler } from "react";
 import type { FormItemFieldProps, FormItemProps } from "./FormItem.types";
 
 const formItemKeys = [
@@ -31,4 +33,37 @@ export function splitFormItemProps<T extends FormItemFieldProps & Pick<FormItemP
   }
 
   return [formItemProps as Pick<T, FormItemKey>, fieldProps as Omit<T, FormItemKey>] as const;
+}
+
+interface CharacterCounterOptions<T extends HTMLInputElement | HTMLTextAreaElement> {
+  id: string;
+  value?: string | number | readonly string[];
+  defaultValue?: string | number | readonly string[];
+  maxLength?: number;
+  blockOverMax?: boolean;
+  onChange?: ChangeEventHandler<T>;
+}
+
+export function useCharacterCounter<T extends HTMLInputElement | HTMLTextAreaElement>({
+  id,
+  value,
+  defaultValue,
+  maxLength,
+  blockOverMax,
+  onChange,
+}: CharacterCounterOptions<T>) {
+  const [uncontrolledLength, setUncontrolledLength] = useState(String(defaultValue ?? "").length);
+  const length = value === undefined ? uncontrolledLength : String(value).length;
+  const max = maxLength !== undefined && maxLength > 0 ? maxLength : undefined;
+
+  const handleChange = (event: ChangeEvent<T>) => {
+    setUncontrolledLength(event.target.value.length);
+    onChange?.(event);
+  };
+
+  return {
+    counter: max === undefined ? undefined : { length, max },
+    describedBy: max === undefined ? `${id}-message` : `${id}-message ${id}-counter`,
+    fieldProps: { maxLength: blockOverMax ? max : undefined, onChange: handleChange },
+  };
 }

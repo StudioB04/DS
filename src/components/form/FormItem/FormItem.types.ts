@@ -22,10 +22,16 @@ export interface FormItemFieldProps {
   disabled?: boolean;
 }
 
+export interface FormItemCounter {
+  length: number;
+  max: number;
+}
+
 export interface FormItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "children">, FormItemFieldProps {
   id: string;
   iconStart?: IconProps["src"];
   iconEnd?: IconProps["src"];
+  counter?: FormItemCounter;
   children: ReactNode;
 }
 

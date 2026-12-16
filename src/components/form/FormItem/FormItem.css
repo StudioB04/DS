@@ -106,7 +106,18 @@
       }
     }
 
+    .ds-form-item__footer {
+      display: flex;
+      align-items: start;
+      gap: var(--ds-spacing-lg);
+
+      &:empty {
+        display: none;
+      }
+    }
+
     .ds-form-item__message {
+      flex-grow: 1;
       display: flex;
       align-items: start;
       gap: var(--ds-spacing-xs);
@@ -120,6 +131,21 @@
         inline-size: 1.25em;
         margin-block-start: calc((1lh - 1.25em) / 2);
       }
+    }
+
+    .ds-form-item__counter {
+      flex-shrink: 0;
+      color: var(--ds-text-tertiary);
+      font-size: var(--ds-font-size-text-xs);
+
+      margin-block-start: calc((var(--ds-font-size-text-sm) - var(--ds-font-size-text-xs)) / 2);
+      font-weight: var(--ds-font-weight-bold);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .ds-form-item__counter--exceeded {
+      color: var(--ds-text-error);
     }
   }
 

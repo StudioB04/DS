@@ -219,6 +219,68 @@ describe("FormItem component", () => {
     expect(container.querySelector(".ds-form-item__message--success")).not.toBeInTheDocument();
   });
 
+  it("renders no counter by default", () => {
+    const { container } = renderItem();
+
+    expect(container.querySelector(".ds-form-item__counter")).not.toBeInTheDocument();
+  });
+
+  it("renders the counter with its id", () => {
+    const { container } = renderItem({ counter: { length: 3, max: 10 } });
+
+    const counter = container.querySelector(".ds-form-item__counter");
+
+    expect(counter).toHaveTextContent("3/10");
+    expect(counter).toHaveAttribute("id", "field-counter");
+    expect(counter).not.toHaveClass("ds-form-item__counter--exceeded");
+  });
+
+  it("renders the counter after the message, in the same footer", () => {
+    const { container } = renderItem({ helpMessage: "Help", counter: { length: 3, max: 10 } });
+
+    const footer = container.querySelector(".ds-form-item__footer");
+
+    expect(Array.from(footer?.children ?? []).map((child) => child.className)).toEqual([
+      "ds-form-item__message ds-form-item__message--help",
+      "ds-form-item__counter",
+    ]);
+    expect(footer?.parentElement).toHaveClass("ds-form-item");
+    expect(container.querySelector(".ds-form-item__inner .ds-form-item__counter")).not.toBeInTheDocument();
+  });
+
+  it("renders the counter after the error message", () => {
+    const { container } = renderItem({ error: true, errorMessage: "Error", counter: { length: 3, max: 10 } });
+
+    expect(container.querySelector(".ds-form-item__message--error + .ds-form-item__counter")).toBeInTheDocument();
+  });
+
+  it("renders the counter alone when there is no message", () => {
+    const { container } = renderItem({ counter: { length: 0, max: 10 } });
+
+    const footer = container.querySelector(".ds-form-item__footer");
+
+    expect(footer?.children).toHaveLength(1);
+    expect(footer?.firstElementChild).toHaveClass("ds-form-item__counter");
+  });
+
+  it("does not mark the counter as exceeded up to the max", () => {
+    const { container } = renderItem({ counter: { length: 10, max: 10 } });
+
+    expect(container.querySelector(".ds-form-item__counter")).not.toHaveClass("ds-form-item__counter--exceeded");
+  });
+
+  it("marks the counter as exceeded above the max", () => {
+    const { container } = renderItem({ counter: { length: 11, max: 10 } });
+
+    expect(container.querySelector(".ds-form-item__counter")).toHaveClass("ds-form-item__counter--exceeded");
+  });
+
+  it("renders an empty footer when there is neither message nor counter", () => {
+    const { container } = renderItem();
+
+    expect(container.querySelector(".ds-form-item__footer")).toBeEmptyDOMElement();
+  });
+
   it("applies a custom class and forwards other attributes", () => {
     const { container } = renderItem({ className: "custom", "data-testid": "item" } as Partial<FormItemProps>);
 

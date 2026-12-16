@@ -20,7 +20,7 @@ export default {
     docs: {
       description: {
         component:
-          "A multi-line text field wrapped in a form item: label, help message, error and success messages (Markdown is supported in the messages).\n\nThe field is resizable vertically and shows `rows` lines (4 by default; with `rows={1}` it is as tall as an `InputText`). There is no icon: the field is meant for free text.\n\nSet `maxLength` to display a character counter next to the message; it turns red when the text is longer than the limit. With `blockOverMax`, the edition is blocked at `maxLength` (native `maxlength` attribute) instead of letting the counter exceed it.\n\nThe `id` is generated when omitted, and links the label and the message to the field. When `invisibleLabel` is set, the label is not rendered but still names the field (`aria-label`). With `error`, the field is flagged `aria-invalid` and the error message is announced.\n\n`className` and `style` apply to the form item (the container); all other attributes go to the `<textarea>`.",
+          "A multi-line text field wrapped in a form item: label, help message, error and success messages (Markdown is supported in the messages).\n\nThe field is resizable vertically and shows `rows` lines (4 by default; with `rows={1}` it is as tall as an `InputText`). There is no icon: the field is meant for free text.\n\nSet `maxLength` to display a character counter on the right of the message line; it turns red when the text is longer than the limit. With `blockOverMax`, the edition is blocked at `maxLength` (native `maxlength` attribute) instead of letting the counter exceed it.\n\nThe `id` is generated when omitted, and links the label and the message to the field. When `invisibleLabel` is set, the label is not rendered but still names the field (`aria-label`). With `error`, the field is flagged `aria-invalid` and the error message is announced.\n\n`className` and `style` apply to the form item (the container); all other attributes go to the `<textarea>`.",
       },
     },
   },
@@ -52,10 +52,6 @@ export const SingleRow: StoryObj<InputTextareaProps> = {
 
 export const WithMaxLength: StoryObj<InputTextareaProps> = {
   args: { ...defaultArgs, maxLength: 120 },
-};
-
-export const OverMaxLength: StoryObj<InputTextareaProps> = {
-  args: { ...defaultArgs, maxLength: 20, defaultValue: "This text is longer than the limit" },
 };
 
 export const BlockOverMax: StoryObj<InputTextareaProps> = {

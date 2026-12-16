@@ -225,4 +225,103 @@ describe("InputText component", () => {
     fireEvent.change(screen.getByLabelText("Email"), { target: { value: "world" } });
     expect(screen.getByLabelText("Email")).toHaveValue("hello");
   });
+
+  describe("character counter", () => {
+    it("renders no counter by default", () => {
+      const { container } = render(<InputText label="Name" />);
+
+      expect(container.querySelector(".ds-form-item__counter")).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Name")).toHaveAttribute("aria-describedby", expect.not.stringContaining("counter"));
+    });
+
+    it("renders the counter in the footer of the form item when maxLength is set", () => {
+      const { container } = render(<InputText label="Name" maxLength={20} />);
+
+      expect(container.querySelector(".ds-form-item__footer > .ds-form-item__counter")).toHaveTextContent("0/20");
+    });
+
+    it("renders the counter on the same line as the message, after it", () => {
+      const { container } = render(<InputText label="Name" maxLength={20} helpMessage="Help" />);
+
+      expect(container.querySelector(".ds-form-item__message + .ds-form-item__counter")).toHaveTextContent("0/20");
+    });
+
+    it("describes the input with the message and the counter", () => {
+      render(<InputText label="Name" id="name" maxLength={20} helpMessage="Help" />);
+
+      expect(screen.getByLabelText("Name")).toHaveAttribute("aria-describedby", "name-message name-counter");
+      expect(screen.getByLabelText("Name")).toHaveAccessibleDescription("Help 0/20");
+    });
+
+    it("starts the counter from the default value", () => {
+      render(<InputText label="Name" maxLength={20} defaultValue="Hello" />);
+
+      expect(screen.getByText("5/20")).toBeInTheDocument();
+    });
+
+    it("updates the counter while typing", async () => {
+      render(<InputText label="Name" maxLength={20} />);
+
+      await userEvent.type(screen.getByLabelText("Name"), "Hello");
+
+      expect(screen.getByText("5/20")).toBeInTheDocument();
+    });
+
+    it("follows the value when controlled", () => {
+      const { rerender } = render(<InputText label="Name" maxLength={20} value="Hi" onChange={() => undefined} />);
+
+      expect(screen.getByText("2/20")).toBeInTheDocument();
+
+      rerender(<InputText label="Name" maxLength={20} value="Hello" onChange={() => undefined} />);
+
+      expect(screen.getByText("5/20")).toBeInTheDocument();
+    });
+
+    it("marks the counter as exceeded above maxLength only", async () => {
+      render(<InputText label="Name" maxLength={5} defaultValue="Hello" />);
+
+      expect(screen.getByText("5/5")).not.toHaveClass("ds-form-item__counter--exceeded");
+
+      await userEvent.type(screen.getByLabelText("Name"), "!");
+
+      expect(screen.getByText("6/5")).toHaveClass("ds-form-item__counter--exceeded");
+    });
+
+    it("does not set the native maxlength by default so the text can exceed it", async () => {
+      render(<InputText label="Name" maxLength={3} />);
+
+      const input = screen.getByLabelText("Name");
+      await userEvent.type(input, "Hello");
+
+      expect(input).not.toHaveAttribute("maxlength");
+      expect(input).toHaveValue("Hello");
+    });
+
+    it("blocks the edition above maxLength when blockOverMax is set", async () => {
+      render(<InputText label="Name" maxLength={3} blockOverMax />);
+
+      const input = screen.getByLabelText("Name");
+      await userEvent.type(input, "Hello");
+
+      expect(input).toHaveAttribute("maxlength", "3");
+      expect(input).toHaveValue("Hel");
+      expect(screen.getByText("3/3")).not.toHaveClass("ds-form-item__counter--exceeded");
+    });
+
+    it.each([0, -1])("renders no counter and no native maxlength when maxLength is %i", (maxLength) => {
+      const { container } = render(<InputText label="Name" maxLength={maxLength} blockOverMax />);
+
+      expect(container.querySelector(".ds-form-item__counter")).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Name")).not.toHaveAttribute("maxlength");
+    });
+
+    it("calls the consumer onChange", async () => {
+      const onChange = vi.fn();
+      render(<InputText label="Name" maxLength={10} onChange={onChange} />);
+
+      await userEvent.type(screen.getByLabelText("Name"), "ab");
+
+      expect(onChange).toHaveBeenCalledTimes(2);
+    });
+  });
 });

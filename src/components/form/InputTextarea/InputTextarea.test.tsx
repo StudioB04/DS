@@ -221,39 +221,38 @@ describe("InputTextarea component", () => {
   it("renders no counter by default", () => {
     const { container } = render(<InputTextarea label="Message" />);
 
-    expect(container.querySelector(".ds-input-textarea__counter")).not.toBeInTheDocument();
+    expect(container.querySelector(".ds-form-item__counter")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Message")).toHaveAttribute(
       "aria-describedby",
       expect.not.stringContaining("counter"),
     );
   });
 
-  it("renders a counter after the textarea when maxLength is set", () => {
+  it("renders the counter in the footer of the form item when maxLength is set", () => {
     const { container } = render(<InputTextarea label="Message" maxLength={20} />);
 
-    const field = container.querySelector(".ds-form-item__inner__field");
-
-    expect(field?.querySelector(".ds-input-textarea + .ds-input-textarea__counter")).toHaveTextContent("0 / 20");
+    expect(container.querySelector(".ds-form-item__footer > .ds-form-item__counter")).toHaveTextContent("0/20");
+    expect(container.querySelector(".ds-form-item__inner .ds-form-item__counter")).not.toBeInTheDocument();
   });
 
-  it("keeps the message under the field next to the counter", () => {
-    render(<InputTextarea label="Message" maxLength={20} helpMessage="Help" />);
+  it("renders the counter on the same line as the message, after it", () => {
+    const { container } = render(<InputTextarea label="Message" maxLength={20} helpMessage="Help" />);
 
+    expect(container.querySelector(".ds-form-item__message + .ds-form-item__counter")).toHaveTextContent("0/20");
     expect(screen.getByText("Help")).toBeInTheDocument();
-    expect(screen.getByText("0 / 20")).toBeInTheDocument();
   });
 
   it("describes the textarea with the message and the counter", () => {
     render(<InputTextarea label="Message" id="message" maxLength={20} helpMessage="Help" />);
 
     expect(screen.getByLabelText("Message")).toHaveAttribute("aria-describedby", "message-message message-counter");
-    expect(screen.getByLabelText("Message")).toHaveAccessibleDescription("Help 0 / 20");
+    expect(screen.getByLabelText("Message")).toHaveAccessibleDescription("Help 0/20");
   });
 
   it("starts the counter from the default value", () => {
     render(<InputTextarea label="Message" maxLength={20} defaultValue="Hello" />);
 
-    expect(screen.getByText("5 / 20")).toBeInTheDocument();
+    expect(screen.getByText("5/20")).toBeInTheDocument();
   });
 
   it("updates the counter while typing", async () => {
@@ -261,23 +260,23 @@ describe("InputTextarea component", () => {
 
     await userEvent.type(screen.getByLabelText("Message"), "Hello");
 
-    expect(screen.getByText("5 / 20")).toBeInTheDocument();
+    expect(screen.getByText("5/20")).toBeInTheDocument();
   });
 
   it("follows the value when controlled", () => {
     const { rerender } = render(<InputTextarea label="Message" maxLength={20} value="Hi" onChange={() => undefined} />);
 
-    expect(screen.getByText("2 / 20")).toBeInTheDocument();
+    expect(screen.getByText("2/20")).toBeInTheDocument();
 
     rerender(<InputTextarea label="Message" maxLength={20} value="Hello" onChange={() => undefined} />);
 
-    expect(screen.getByText("5 / 20")).toBeInTheDocument();
+    expect(screen.getByText("5/20")).toBeInTheDocument();
   });
 
   it("does not mark the counter as exceeded up to maxLength", () => {
     render(<InputTextarea label="Message" maxLength={5} defaultValue="Hello" />);
 
-    expect(screen.getByText("5 / 5")).not.toHaveClass("ds-input-textarea__counter--exceeded");
+    expect(screen.getByText("5/5")).not.toHaveClass("ds-form-item__counter--exceeded");
   });
 
   it("marks the counter as exceeded above maxLength", async () => {
@@ -285,7 +284,7 @@ describe("InputTextarea component", () => {
 
     await userEvent.type(screen.getByLabelText("Message"), "!");
 
-    expect(screen.getByText("6 / 5")).toHaveClass("ds-input-textarea__counter--exceeded");
+    expect(screen.getByText("6/5")).toHaveClass("ds-form-item__counter--exceeded");
   });
 
   it("does not set the native maxlength by default so the text can exceed it", async () => {
@@ -306,7 +305,7 @@ describe("InputTextarea component", () => {
 
     expect(textarea).toHaveAttribute("maxlength", "3");
     expect(textarea).toHaveValue("Hel");
-    expect(screen.getByText("3 / 3")).not.toHaveClass("ds-input-textarea__counter--exceeded");
+    expect(screen.getByText("3/3")).not.toHaveClass("ds-form-item__counter--exceeded");
   });
 
   it("does not set the native maxlength when blockOverMax is set without maxLength", () => {
@@ -320,7 +319,7 @@ describe("InputTextarea component", () => {
 
     const textarea = screen.getByLabelText("Message");
 
-    expect(container.querySelector(".ds-input-textarea__counter")).not.toBeInTheDocument();
+    expect(container.querySelector(".ds-form-item__counter")).not.toBeInTheDocument();
     expect(container.querySelector(".ds-form-item__inner__field")).toHaveTextContent("");
     expect(textarea).not.toHaveAttribute("maxlength");
   });
@@ -339,7 +338,7 @@ describe("InputTextarea component", () => {
     render(<InputTextarea label="Message" maxLength={3} blockOverMax defaultValue="Hello" />);
 
     expect(screen.getByLabelText("Message")).toHaveValue("Hello");
-    expect(screen.getByText("5 / 3")).toHaveClass("ds-input-textarea__counter--exceeded");
+    expect(screen.getByText("5/3")).toHaveClass("ds-form-item__counter--exceeded");
   });
 
   it("calls the consumer onChange", async () => {

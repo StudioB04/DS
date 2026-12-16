@@ -9,4 +9,5 @@ export interface InputTextProps extends CustomInputType {
   >;
   iconStart?: IconProps["src"];
   iconEnd?: IconProps["src"];
+  blockOverMax?: boolean;
 }
