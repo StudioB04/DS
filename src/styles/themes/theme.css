@@ -71,6 +71,7 @@
   --ds-bg-primary: light-dark(var(--ds-color-white), var(--ds-color-black));
   --ds-bg-secondary: light-dark(var(--ds-color-gray-50), var(--ds-color-gray-950));
   --ds-bg-tertiary: light-dark(var(--ds-color-gray-100), var(--ds-color-gray-900));
+  --ds-bg-disabled: light-dark(var(--ds-color-gray-300), var(--ds-color-gray-700));
 
   --ds-bg-inverse-primary: light-dark(var(--ds-color-black), var(--ds-color-white));
   --ds-bg-inverse-secondary: light-dark(var(--ds-color-gray-950), var(--ds-color-gray-50));

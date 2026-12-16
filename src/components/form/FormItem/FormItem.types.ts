@@ -45,6 +45,21 @@ export type CustomRadioType = Omit<
 > &
   FormItemFieldProps & { value?: string; defaultValue?: string };
 
+export type CustomCheckboxType = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  | "children"
+  | "type"
+  | "size"
+  | "disabled"
+  | "checked"
+  | "defaultChecked"
+  | "value"
+  | "defaultValue"
+  | "placeholder"
+  | "required"
+> &
+  FormItemFieldProps & { value?: string[]; defaultValue?: string[] };
+
 export type CustomTextareaType = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "children" | "disabled"> &
   FormItemFieldProps;
 

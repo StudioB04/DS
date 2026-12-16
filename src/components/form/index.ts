@@ -5,5 +5,6 @@ export { default as InputPassword } from "./InputPassword/InputPassword";
 export { default as InputTextarea } from "./InputTextarea/InputTextarea";
 export { default as InputSelect } from "./InputSelect/InputSelect";
 export { default as InputRadio } from "./InputRadio/InputRadio";
+export { default as InputCheckbox } from "./InputCheckbox/InputCheckbox";
 
 export * from "./types";

@@ -5,3 +5,4 @@ export * from "./InputPassword/InputPassword.types";
 export * from "./InputTextarea/InputTextarea.types";
 export * from "./InputSelect/InputSelect.types";
 export * from "./InputRadio/InputRadio.types";
+export * from "./InputCheckbox/InputCheckbox.types";

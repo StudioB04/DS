@@ -25,7 +25,7 @@ const config: StorybookConfig = {
   features: {
     docgenServer: true,
   },
-  storySorts: [{ order: ["Introduction", "Foundations", "Utils", "Components"] }],
+  storySorts: [{ order: ["Introduction", "Foundations", "Components", "Utils"] }],
 };
 
 export default config;
