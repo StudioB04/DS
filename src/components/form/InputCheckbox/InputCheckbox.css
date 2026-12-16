@@ -1,6 +1,7 @@
 @layer theme {
   .ds-input-checkbox {
     --ds-input-checkbox-size: 1.25em;
+    --ds-input-checkbox-label-color: var(--ds-text-secondary);
     --ds-input-checkbox-checked-color: var(--ds-bg-brand-solid);
 
     display: flex;
@@ -49,6 +50,7 @@
       &:indeterminate {
         background-color: var(--ds-input-checkbox-checked-color);
         border-color: var(--ds-input-checkbox-checked-color);
+        --ds-input-checkbox-label-color: var(--ds-text-placeholder);
 
         &::after {
           scale: 1;
@@ -72,7 +74,7 @@
       display: inline-block;
       cursor: inherit;
       font-weight: var(--ds-font-weight-medium);
-      color: var(--ds-text-secondary);
+      color: var(--ds-input-checkbox-label-color);
     }
 
     &:has(:disabled) .ds-input-checkbox__label {
