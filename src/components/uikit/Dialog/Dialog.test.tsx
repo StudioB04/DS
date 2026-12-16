@@ -323,6 +323,7 @@ describe("Dialog component", () => {
       );
       const [topAnchor, bottomAnchor] = Array.from(getDialog().querySelectorAll<HTMLElement>(".ds-focus-trap__button"));
 
+      act(() => screen.getByRole("button", { name: "First", hidden: true }).focus());
       act(() => topAnchor.focus());
       expect(screen.getByRole("button", { name: "Last", hidden: true })).toHaveFocus();
 

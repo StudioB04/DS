@@ -24,7 +24,7 @@ export default {
     docs: {
       description: {
         component:
-          "Keeps keyboard focus inside its children: tabbing past the last focusable element brings focus back to the first one, and vice versa. On mount, focus moves to the first focusable element. Useful for modals, popups and other overlays.",
+          "Keeps keyboard focus inside its children: tabbing past the last focusable element brings focus back to the first one, and vice versa. Entering the trap with the keyboard lands on its first focusable element (Tab) or on its last one (Shift+Tab). The focus is not moved when the trap mounts: the parent decides where it goes (the Dialog focuses its first element when it opens). Useful for modals, popups and other overlays.",
       },
     },
   },

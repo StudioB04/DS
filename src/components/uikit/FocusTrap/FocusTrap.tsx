@@ -25,8 +25,14 @@ export default function FocusTrap({ children }: FocusTrapProps) {
 
   useEffect(() => {
     const ac = new AbortController();
-    topAnchor?.current?.addEventListener("focus", () => reachFocus("end"), ac);
-    bottomAnchor?.current?.addEventListener("focus", () => reachFocus("start"), ac);
+    const comesFromInside = (event: FocusEvent) =>
+      (childrenRef.current as HTMLDivElement).contains(event.relatedTarget as Node | null);
+    topAnchor?.current?.addEventListener("focus", (event) => reachFocus(comesFromInside(event) ? "end" : "start"), {
+      signal: ac.signal,
+    });
+    bottomAnchor?.current?.addEventListener("focus", (event) => reachFocus(comesFromInside(event) ? "start" : "end"), {
+      signal: ac.signal,
+    });
 
     return () => {
       ac.abort();
@@ -36,8 +42,6 @@ export default function FocusTrap({ children }: FocusTrapProps) {
   useEffect(() => {
     focusableElems.current = getInteractiveDomNodes(childrenRef.current as HTMLDivElement);
   }, [childrenRef, children]);
-
-  useEffect(() => reachFocus("start"), []);
 
   return (
     <div className="ds-focus-trap">
