@@ -1,0 +1,78 @@
+@layer theme {
+  .ds-input-radio {
+    --ds-input-radio-size: 1.25em;
+
+    display: flex;
+    align-items: flex-start;
+    font-size: var(--ds-form-item-input-font-size);
+    line-height: var(--ds-input-radio-size);
+
+    &:not(:has(:disabled)) {
+      cursor: pointer;
+    }
+
+    .ds-input-radio__input {
+      position: relative;
+      appearance: none;
+      flex-shrink: 0;
+      display: grid;
+      place-content: center;
+      inline-size: var(--ds-input-radio-size);
+      block-size: var(--ds-input-radio-size);
+      margin: 0;
+      border: var(--ds-size-1px) solid var(--ds-form-item-color);
+      background-color: var(--ds-bg-primary);
+      border-radius: 100%;
+      margin-inline-end: var(--ds-spacing-lg);
+      cursor: inherit;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset-block-start: 50%;
+        inset-inline-start: 50%;
+        block-size: 58%;
+        translate: -50% -50% 0;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background-color: var(--ds-form-item-color);
+        scale: 0;
+        transition:
+          scale var(--ds-transition-regular),
+          border var(--ds-transition-regular);
+      }
+
+      &:disabled {
+        background-color: var(--ds-bg-tertiary);
+      }
+
+      &:checked {
+        &::before {
+          scale: 1;
+        }
+      }
+
+      .ds-input-radio:is(:hover, :focus-within) &:not(:disabled),
+      &:checked {
+        box-shadow: inset 0 0 0 var(--ds-size-1px) var(--ds-form-item-border-color);
+      }
+    }
+
+    .ds-input-radio__label {
+      display: inline-block;
+      cursor: inherit;
+      font-weight: var(--ds-font-weight-medium);
+      color: var(--ds-text-secondary);
+    }
+
+    .ds-input-radio__tooltip {
+      .ds-input-radio__tooltip__icon {
+        block-size: 0.8em;
+        inline-size: 0.8em;
+        margin-block-start: 0.2em;
+        margin-inline-start: var(--ds-spacing-sm);
+        color: var(--ds-text-tertiary);
+      }
+    }
+  }
+}

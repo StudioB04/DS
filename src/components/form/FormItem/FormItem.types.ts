@@ -32,11 +32,18 @@ export interface FormItemProps extends Omit<HTMLAttributes<HTMLDivElement>, "chi
   iconStart?: IconProps["src"];
   iconEnd?: IconProps["src"];
   counter?: FormItemCounter;
+  group?: boolean;
   children: ReactNode;
 }
 
 export type CustomInputType = Omit<InputHTMLAttributes<HTMLInputElement>, "children" | "type" | "size" | "disabled"> &
   FormItemFieldProps;
+
+export type CustomRadioType = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "children" | "type" | "size" | "disabled" | "checked" | "defaultChecked" | "value" | "defaultValue" | "placeholder"
+> &
+  FormItemFieldProps & { value?: string; defaultValue?: string };
 
 export type CustomTextareaType = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "children" | "disabled"> &
   FormItemFieldProps;

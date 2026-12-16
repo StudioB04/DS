@@ -47,12 +47,33 @@ interface JsxPart {
 
 const INLINE_MAX_LENGTH = 80;
 
+const LITERAL_MAX_LENGTH = 60;
+
+function literal(value: unknown): string {
+  if (Array.isArray(value) || (typeof value === "object" && value !== null)) {
+    const [open, close, items] = Array.isArray(value)
+      ? ["[", "]", (value as unknown[]).map(literal)]
+      : [
+          "{",
+          "}",
+          Object.entries(value).map(
+            ([key, item]) => `${/^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)}: ${literal(item)}`,
+          ),
+        ];
+    if (items.length === 0) return `${open}${close}`;
+    const inline = open === "[" ? `[${items.join(", ")}]` : `{ ${items.join(", ")} }`;
+    if (!inline.includes("\n") && inline.length <= LITERAL_MAX_LENGTH) return inline;
+    return `${open}\n${items.map((item) => `${item},`.replace(/^/gm, "  ")).join("\n")}\n${close}`;
+  }
+  return JSON.stringify(value);
+}
+
 function formatProp(name: string, value: unknown): string | undefined {
   if (value === undefined || value === false) return undefined;
   if (value === true) return name;
   if (typeof value === "string") return `${name}="${value.replace(/"/g, "&quot;")}"`;
   if (typeof value === "function") return `${name}={() => {}}`;
-  return `${name}={${JSON.stringify(value)}}`;
+  return `${name}={${literal(value)}}`;
 }
 
 function formatProps(props: object) {
@@ -103,7 +124,7 @@ function toJsx(component: string, storyName: string, args: object) {
   const props = formatProps(Object.fromEntries(Object.entries(restArgs).filter(([, value]) => value !== "")));
   const parts = toParts(children as ReactNode);
   const opening = props.length
-    ? `<${component}\n${props.map((prop) => `    ${prop}`).join("\n")}\n  `
+    ? `<${component}\n${props.map((prop) => `    ${prop.replace(/\n/g, "\n    ")}`).join("\n")}\n  `
     : `<${component}`;
   const element = parts.length
     ? `${opening}>\n${partsBody(parts).replace(/^/gm, "    ")}\n  </${component}>`

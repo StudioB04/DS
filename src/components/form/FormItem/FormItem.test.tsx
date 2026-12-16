@@ -287,4 +287,58 @@ describe("FormItem component", () => {
     expect(container.querySelector(".ds-form-item")).toHaveClass("ds-form-item", "custom");
     expect(screen.getByTestId("item")).toBe(container.querySelector(".ds-form-item"));
   });
+
+  describe("group mode", () => {
+    const renderGroup = (props: Partial<FormItemProps> = {}) =>
+      render(
+        <FormItem id="group" label="Plan" group {...props}>
+          <input type="radio" name="plan" aria-label="One" />
+        </FormItem>,
+      );
+
+    it("renders the label as a named block instead of a label element", () => {
+      const { container } = renderGroup({ labelHelper: "(optional)", tooltip: "More info" });
+
+      const root = container.querySelector(".ds-form-item");
+      const label = container.querySelector(".ds-form-item__label");
+
+      expect(root?.tagName).toBe("DIV");
+      expect(root).toHaveClass("ds-form-item--group");
+      expect(label?.tagName).toBe("DIV");
+      expect(label).toHaveAttribute("id", "group-label");
+      expect(label).not.toHaveAttribute("for");
+      expect(label).toHaveTextContent("Plan");
+      expect(label?.querySelector(".ds-form-item__label__helper")).toHaveTextContent("(optional)");
+      expect(label?.querySelector(".ds-form-item__label__tooltip")).toBeInTheDocument();
+      expect(container.querySelector("label")).not.toBeInTheDocument();
+    });
+
+    it("renders the children in a group container, without the bordered box nor the icons", () => {
+      const { container } = renderGroup({ iconStart: "mail", iconEnd: "search" });
+
+      expect(container.querySelector(".ds-form-item__group")).toContainElement(screen.getByRole("radio"));
+      expect(container.querySelector(".ds-form-item__inner")).not.toBeInTheDocument();
+      expect(container.querySelector(".ds-form-item__inner__icon")).not.toBeInTheDocument();
+    });
+
+    it("does not render the label when invisibleLabel is set", () => {
+      const { container } = renderGroup({ invisibleLabel: true });
+
+      expect(container.querySelector(".ds-form-item__label")).not.toBeInTheDocument();
+    });
+
+    it("renders the messages in the footer", () => {
+      renderGroup({ error: true, errorMessage: "Pick one" });
+
+      expect(screen.getByRole("alert")).toHaveTextContent("Pick one");
+    });
+
+    it("renders a label linked to the field by default", () => {
+      const { container } = renderItem();
+
+      expect(container.querySelector(".ds-form-item")).not.toHaveClass("ds-form-item--group");
+      expect(container.querySelector("label.ds-form-item__label")).toHaveAttribute("for", "field");
+      expect(container.querySelector(".ds-form-item__label")).not.toHaveAttribute("id");
+    });
+  });
 });

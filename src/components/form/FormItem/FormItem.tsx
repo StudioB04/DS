@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import type { ElementType } from "react";
 import Icon from "$uikit/Icon/Icon";
 import Markdown from "$uikit/Markdown/Markdown";
 import Tooltip from "$uikit/Tooltip/Tooltip";
@@ -25,9 +26,11 @@ export default function FormItem({
   iconStart,
   iconEnd,
   counter,
+  group,
   children,
   ...restProps
 }: FormItemProps) {
+  const Label = (group ? "div" : "label") as ElementType;
   let status: "default" | "error" | "success" = "default";
 
   if (!disabled) {
@@ -40,6 +43,7 @@ export default function FormItem({
       className={clsx(
         "ds-form-item",
         `ds-form-item--size-${size}`,
+        group && "ds-form-item--group",
         disabled && "ds-form-item--disabled",
         status === "error" && "ds-form-item--error",
         status === "success" && "ds-form-item--success",
@@ -48,7 +52,7 @@ export default function FormItem({
       {...restProps}
     >
       {!invisibleLabel && (
-        <label htmlFor={id} className="ds-form-item__label">
+        <Label id={group ? `${id}-label` : undefined} htmlFor={group ? undefined : id} className="ds-form-item__label">
           <Markdown inline>{label}</Markdown>
 
           {labelHelper && (
@@ -62,14 +66,18 @@ export default function FormItem({
               <Icon src="info" className="ds-form-item__label__tooltip__icon" />
             </Tooltip>
           )}
-        </label>
+        </Label>
       )}
 
-      <div className="ds-form-item__inner">
-        {iconStart && <Icon src={iconStart} className="ds-form-item__inner__icon ds-form-item__inner__icon--start" />}
-        <div className="ds-form-item__inner__field">{children}</div>
-        {iconEnd && <Icon src={iconEnd} className="ds-form-item__inner__icon ds-form-item__inner__icon--end" />}
-      </div>
+      {group ? (
+        <div className="ds-form-item__group">{children}</div>
+      ) : (
+        <div className="ds-form-item__inner">
+          {iconStart && <Icon src={iconStart} className="ds-form-item__inner__icon ds-form-item__inner__icon--start" />}
+          <div className="ds-form-item__inner__field">{children}</div>
+          {iconEnd && <Icon src={iconEnd} className="ds-form-item__inner__icon ds-form-item__inner__icon--end" />}
+        </div>
+      )}
 
       <div className="ds-form-item__footer">
         {helpMessage && status === "default" && (

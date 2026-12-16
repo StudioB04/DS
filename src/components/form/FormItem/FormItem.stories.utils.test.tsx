@@ -37,11 +37,27 @@ describe("formItemStories source code", () => {
     });
     expect(code).toContain('    help="Say &quot;hi&quot;"\n');
     expect(code).toContain("    count={2}\n");
-    expect(code).toContain('    list={["a",1]}\n');
+    expect(code).toContain('    list={["a", 1]}\n');
     expect(code).toContain("    onChange={() => {}}\n");
     expect(code).not.toContain("hidden");
     expect(code).not.toContain("empty");
     expect(code).not.toContain("missing");
+  });
+
+  it("writes objects and arrays as JavaScript literals, one item per line when they are long", () => {
+    const code = sourceOf(undefined, {
+      short: { label: "A", "data-x": 1 },
+      empty: [],
+      radios: [
+        { label: "Essential", value: "essential" },
+        { label: "Standard", value: "standard" },
+      ],
+    });
+    expect(code).toContain('    short={{ label: "A", "data-x": 1 }}\n');
+    expect(code).toContain("    empty={[]}\n");
+    expect(code).toContain(
+      '    radios={[\n      { label: "Essential", value: "essential" },\n      { label: "Standard", value: "standard" },\n    ]}\n',
+    );
   });
 
   it("writes a self-closing element on one line when there is no prop", () => {
