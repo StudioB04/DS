@@ -66,6 +66,24 @@ export type CustomFileType = Omit<
 > &
   Omit<FormItemFieldProps, "size">;
 
+export type CustomColorType = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  | "children"
+  | "type"
+  | "size"
+  | "disabled"
+  | "checked"
+  | "defaultChecked"
+  | "value"
+  | "defaultValue"
+  | "onChange"
+  | "min"
+  | "max"
+  | "step"
+  | "placeholder"
+> &
+  FormItemFieldProps;
+
 export type CustomRangeType = Omit<
   InputHTMLAttributes<HTMLInputElement>,
   | "children"
