@@ -66,6 +66,24 @@ export type CustomFileType = Omit<
 > &
   Omit<FormItemFieldProps, "size">;
 
+export type CustomRangeType = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  | "children"
+  | "type"
+  | "size"
+  | "disabled"
+  | "checked"
+  | "defaultChecked"
+  | "value"
+  | "defaultValue"
+  | "onChange"
+  | "min"
+  | "max"
+  | "step"
+  | "placeholder"
+> &
+  FormItemFieldProps;
+
 export type CustomTextareaType = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "children" | "disabled"> &
   FormItemFieldProps;
 

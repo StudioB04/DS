@@ -7,5 +7,6 @@ export { default as InputSelect } from "./InputSelect/InputSelect";
 export { default as InputRadio } from "./InputRadio/InputRadio";
 export { default as InputCheckbox } from "./InputCheckbox/InputCheckbox";
 export { default as InputFile } from "./InputFile/InputFile";
+export { default as InputRange } from "./InputRange/InputRange";
 
 export * from "./types";
