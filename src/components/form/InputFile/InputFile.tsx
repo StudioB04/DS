@@ -2,39 +2,34 @@
 
 import clsx from "clsx";
 import { useEffect, useId, useRef, useState } from "react";
-import type { ChangeEvent, ComponentProps, DragEvent } from "react";
+import type { ChangeEvent, DragEvent } from "react";
 import FormItem from "$form/FormItem/FormItem";
 import { splitFormItemProps } from "$form/FormItem/FormItem.utils";
 import Icon from "$uikit/Icon/Icon";
-import type { InputFileProps } from "./InputFile.types";
+import type { InputFileProps, FileItemsProps } from "./InputFile.types";
 import { formatFileSize, isSameFile, matchesAccept, setInputFiles } from "./InputFile.utils";
 
 import "./InputFile.css";
 
-interface FileItemsProps extends ComponentProps<"ul"> {
-  files: File[];
-  disabled?: boolean;
-  removeLabel: (fileName: string) => string;
-  onRemove: (index: number) => void;
-}
-
-function FileItems({ files, disabled, removeLabel, onRemove, className, ...listProps }: FileItemsProps) {
+function FileItems({ files, disabled, bulleted, removeLabel, onRemove, className, ...listProps }: FileItemsProps) {
   return (
     <ul className={clsx("ds-input-file__files", className)} {...listProps}>
       {files.map((file, index) => (
         <li key={`${file.name}-${file.size}-${file.lastModified}`} className="ds-input-file__file">
-          <Icon src="file" className="ds-input-file__file__icon" />
-          <span className="ds-input-file__file__name">{file.name}</span>
-          <span className="ds-input-file__file__size">{formatFileSize(file.size)}</span>
-          <button
-            type="button"
-            className="ds-input-file__file__remove"
-            disabled={disabled}
-            aria-label={removeLabel(file.name)}
-            onClick={() => onRemove(index)}
-          >
-            <Icon src="trash" />
-          </button>
+          <div className="ds-input-file__file__row">
+            {!bulleted && <Icon src="file" className="ds-input-file__file__icon" />}
+            <span className="ds-input-file__file__name">{file.name}</span>
+            <span className="ds-input-file__file__size">{formatFileSize(file.size)}</span>
+            <button
+              type="button"
+              className="ds-input-file__file__remove"
+              disabled={disabled}
+              aria-label={removeLabel(file.name)}
+              onClick={() => onRemove(index)}
+            >
+              <Icon src="trash" />
+            </button>
+          </div>
         </li>
       ))}
     </ul>
@@ -49,9 +44,9 @@ export default function InputFile({
   onChange,
   multiple,
   accept,
-  placeholder = "No file selected",
-  iconEnd = "upload",
-  browseLabel = "Browse",
+  placeholder = multiple ? "Select files…" : "Select a file…",
+  icon,
+  uploadLabel = "Upload",
   dropLabel,
   countLabel = (count) => `${count} files`,
   removeLabel = (fileName) => `Remove ${fileName}`,
@@ -145,7 +140,7 @@ export default function InputFile({
   );
 
   return (
-    <FormItem id={inputId} {...formItemProps} size={isExtraLarge ? "lg" : size}>
+    <FormItem id={inputId} {...formItemProps} size={isExtraLarge ? "md" : size}>
       <div
         className={clsx(
           "ds-input-file",
@@ -162,6 +157,7 @@ export default function InputFile({
             {hasFiles && (
               <FileItems
                 ref={listRef}
+                bulleted
                 files={files}
                 disabled={disabled}
                 removeLabel={removeLabel}
@@ -170,16 +166,16 @@ export default function InputFile({
             )}
 
             <div className="ds-input-file__drop">
-              {input}
-              {iconEnd && <Icon src={iconEnd} className="ds-input-file__icon" />}
+              {icon && <Icon src={icon} className="ds-input-file__icon" />}
               <span className="ds-input-file__drop__label">{dropText}</span>
-              <span className="ds-input-file__drop__browse">{browseLabel}</span>
+              <span className="ds-input-file__button">{uploadLabel}</span>
+              {input}
             </div>
           </>
         ) : (
           <>
             <span className="ds-input-file__button">
-              {browseLabel}
+              {uploadLabel}
               {input}
             </span>
 
@@ -205,7 +201,7 @@ export default function InputFile({
             ) : (
               <>
                 <span className="ds-input-file__placeholder">{placeholder}</span>
-                {iconEnd && <Icon src={iconEnd} className="ds-input-file__icon" />}
+                {icon && <Icon src={icon} className="ds-input-file__icon" />}
               </>
             )}
           </>

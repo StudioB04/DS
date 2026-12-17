@@ -1,16 +1,24 @@
+import type { ComponentProps } from "react";
 import type { CustomFileType } from "$form/FormItem/FormItem.types";
 import type { IconProps } from "$uikit";
-
-export type InputFileSize = "sm" | "md" | "lg" | "xl";
+import type { Size } from "$/types";
 
 export interface InputFileProps extends CustomFileType {
-  size?: InputFileSize;
+  size?: Size | "xl";
   value?: File[];
   defaultValue?: File[];
   onChange?: (files: File[]) => void;
-  iconEnd?: IconProps["src"];
-  browseLabel?: string;
+  icon?: IconProps["src"];
+  uploadLabel?: string;
   dropLabel?: string;
   countLabel?: (count: number) => string;
   removeLabel?: (fileName: string) => string;
+}
+
+export interface FileItemsProps extends ComponentProps<"ul"> {
+  files: File[];
+  disabled?: boolean;
+  bulleted?: boolean;
+  removeLabel: (fileName: string) => string;
+  onRemove: (index: number) => void;
 }

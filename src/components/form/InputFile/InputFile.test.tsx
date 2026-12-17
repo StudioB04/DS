@@ -82,10 +82,10 @@ describe("InputFile component", () => {
     expect(container.querySelector(".ds-form-item")).toHaveClass("ds-form-item--size-md");
     expect(getRoot(container)).toHaveClass("ds-input-file", "ds-input-file--size-md");
     expect(getRoot(container)).not.toHaveClass("ds-input-file--has-files", "ds-input-file--dragging");
-    expect(container.querySelector(".ds-input-file__button")).toHaveTextContent("Browse");
+    expect(container.querySelector(".ds-input-file__button")).toHaveTextContent("Upload");
     expect(container.querySelector(".ds-input-file__button")).toContainElement(input);
-    expect(container.querySelector(".ds-input-file__placeholder")).toHaveTextContent("No file selected");
-    expect(container.querySelector(".ds-input-file__icon")).toHaveClass("ds-icon--upload");
+    expect(container.querySelector(".ds-input-file__placeholder")).toHaveTextContent("Select a file…");
+    expect(container.querySelector(".ds-input-file__icon")).not.toBeInTheDocument();
     expect(container.querySelector(".ds-input-file__trigger")).not.toBeInTheDocument();
     expect(container.querySelector(".ds-input-file__files")).not.toBeInTheDocument();
   });
@@ -97,16 +97,16 @@ describe("InputFile component", () => {
     expect(getRoot(container)).toHaveClass(`ds-input-file--size-${size}`);
   });
 
-  it("renders the extra large size as a drop zone on a large form item", () => {
+  it("renders the extra large size as a drop zone on a medium form item", () => {
     const { container } = renderFile({ size: "xl" });
 
-    expect(container.querySelector(".ds-form-item")).toHaveClass("ds-form-item--size-lg");
+    expect(container.querySelector(".ds-form-item")).toHaveClass("ds-form-item--size-md");
     expect(getRoot(container)).toHaveClass("ds-input-file--size-xl");
-    expect(container.querySelector(".ds-input-file__button")).not.toBeInTheDocument();
     expect(container.querySelector(".ds-input-file__drop")).toContainElement(getInput());
+    expect(container.querySelector(".ds-input-file__drop .ds-input-file__button")).not.toContainElement(getInput());
     expect(container.querySelector(".ds-input-file__drop__label")).toHaveTextContent("Drag a file");
-    expect(container.querySelector(".ds-input-file__drop__browse")).toHaveTextContent("Browse");
-    expect(container.querySelector(".ds-input-file__icon")).toHaveClass("ds-icon--upload");
+    expect(container.querySelector(".ds-input-file__drop .ds-input-file__button")).toHaveTextContent("Upload");
+    expect(container.querySelector(".ds-input-file__icon")).not.toBeInTheDocument();
   });
 
   it("asks for several files in the extra large size when multiple", () => {
@@ -118,8 +118,8 @@ describe("InputFile component", () => {
   it("uses the custom texts and the custom icon", () => {
     const { container } = renderFile({
       placeholder: "Aucun fichier",
-      browseLabel: "Parcourir",
-      iconEnd: "paperclip",
+      uploadLabel: "Parcourir",
+      icon: "paperclip",
     });
 
     expect(container.querySelector(".ds-input-file__placeholder")).toHaveTextContent("Aucun fichier");
@@ -131,19 +131,19 @@ describe("InputFile component", () => {
     const { container } = renderFile({
       size: "xl",
       dropLabel: "Déposez un fichier",
-      browseLabel: "Parcourir",
-      iconEnd: "paperclip",
+      uploadLabel: "Parcourir",
+      icon: "paperclip",
     });
 
     expect(container.querySelector(".ds-input-file__drop__label")).toHaveTextContent("Déposez un fichier");
-    expect(container.querySelector(".ds-input-file__drop__browse")).toHaveTextContent("Parcourir");
+    expect(container.querySelector(".ds-input-file__drop .ds-input-file__button")).toHaveTextContent("Parcourir");
     expect(container.querySelector(".ds-input-file__icon")).toHaveClass("ds-icon--paperclip");
   });
 
-  it.each(["md", "xl"] as const)("renders no icon without iconEnd (%s)", (size) => {
-    const { container } = renderFile({ size, iconEnd: "" });
+  it("asks for several files in the placeholder when multiple", () => {
+    const { container } = renderFile({ multiple: true });
 
-    expect(container.querySelector(".ds-input-file__icon")).not.toBeInTheDocument();
+    expect(container.querySelector(".ds-input-file__placeholder")).toHaveTextContent("Select files…");
   });
 
   it("forwards the native attributes to the input", () => {
@@ -429,6 +429,7 @@ describe("InputFile component", () => {
       expect(list).not.toHaveAttribute("id");
       expect(container.querySelector(".ds-input-file__trigger")).not.toBeInTheDocument();
       expect(list.querySelectorAll(".ds-input-file__file")).toHaveLength(2);
+      expect(list.querySelector(".ds-icon--file")).not.toBeInTheDocument();
       expect(list.nextElementSibling).toBe(container.querySelector(".ds-input-file__drop"));
       expect(container.querySelector(".ds-input-file__drop__label")).toHaveTextContent("Drag files");
     });
