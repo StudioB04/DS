@@ -60,6 +60,12 @@ export type CustomCheckboxType = Omit<
 > &
   FormItemFieldProps & { value?: string[]; defaultValue?: string[] };
 
+export type CustomFileType = Omit<
+  InputHTMLAttributes<HTMLInputElement>,
+  "children" | "type" | "size" | "disabled" | "checked" | "defaultChecked" | "value" | "defaultValue" | "onChange"
+> &
+  Omit<FormItemFieldProps, "size">;
+
 export type CustomTextareaType = Omit<TextareaHTMLAttributes<HTMLTextAreaElement>, "children" | "disabled"> &
   FormItemFieldProps;
 

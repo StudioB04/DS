@@ -9,6 +9,9 @@ import dts from "vite-plugin-dts";
 import { libInjectCss } from "vite-plugin-lib-inject-css";
 import tsconfigPaths from "vite-tsconfig-paths";
 import type { Plugin } from "vite";
+import path from "node:path";
+import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
+import { playwright } from "@vitest/browser-playwright";
 
 /**
  * Rollup strips module-level directives ("use client", "use server") when
@@ -75,12 +78,6 @@ export default defineConfig({
     tsconfigPaths(),
   ],
   test: {
-    globals: true,
-    clearMocks: true,
-    environment: "jsdom",
-    setupFiles: ["./src/setup-tests.ts"],
-    include: ["src/**/*.test.{ts,tsx}"],
-    exclude: textExclusion,
     coverage: {
       enabled: true,
       clean: true,
@@ -90,6 +87,36 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}"],
       exclude: textExclusion,
     },
+    projects: [
+      {
+        extends: true,
+        test: {
+          globals: true,
+          clearMocks: true,
+          environment: "jsdom",
+          setupFiles: ["./src/setup-tests.ts"],
+          include: ["src/**/*.test.{ts,tsx}"],
+          exclude: textExclusion,
+        },
+      },
+      {
+        extends: true,
+        plugins: [
+          // The plugin will run tests for the stories defined in your Storybook config
+          // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
+          storybookTest({ configDir: path.join(import.meta.dirname, ".storybook") }),
+        ],
+        test: {
+          name: "storybook",
+          browser: {
+            enabled: true,
+            headless: true,
+            provider: playwright({}),
+            instances: [{ browser: "chromium" }],
+          },
+        },
+      },
+    ],
   },
   build: {
     cssCodeSplit: true,

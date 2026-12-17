@@ -132,7 +132,10 @@ function toJsx(component: string, storyName: string, args: object) {
   return `import { ${component} } from "@studio_b04/ds/form";\n\nconst ${storyName} = () => (\n  ${element}\n);`;
 }
 
-export function formItemStories<T extends FormItemFieldProps>(defaultArgs: T, component: string) {
+export function formItemStories<T extends Omit<FormItemFieldProps, "size"> & { size?: string }>(
+  defaultArgs: T,
+  component: string,
+) {
   const story = (storyName: string, args: Partial<FormItemFieldProps> = {}) => {
     const merged = { ...defaultArgs, ...args };
     return { args: merged, parameters: { docs: { source: { code: toJsx(component, storyName, merged) } } } };

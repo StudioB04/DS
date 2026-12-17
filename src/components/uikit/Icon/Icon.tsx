@@ -26,7 +26,9 @@ export default function Icon({ src, size = 24, fat, className, ...restProps }: I
 
     return (
       <svg {...SVGProps} aria-hidden="true" className={clsx(SVGProps.className, `ds-icon--${src}`)}>
-        {nodes.map(([tag, attributes], index) => createElement(tag, { key: index, ...attributes }))}
+        {nodes.map(([tag, attributes]) =>
+          createElement(tag, { key: JSON.stringify({ tag, attributes }), ...attributes }),
+        )}
       </svg>
     );
   }
