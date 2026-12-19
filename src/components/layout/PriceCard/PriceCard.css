@@ -1,0 +1,173 @@
+@layer theme {
+  .ds-price-card {
+    --ds-price-card-padding: var(--ds-spacing-4xl);
+    --ds-price-card-radius: var(--ds-radius-2xl);
+    --ds-price-card-shadow: var(--ds-box-shadow-sm);
+    --ds-price-card-title-font-size: var(--ds-font-size-title-xs);
+    --ds-price-card-title-line-height: var(--ds-line-height-title-xs);
+    --ds-price-card-amount-font-size: var(--ds-font-size-title-lg);
+    --ds-price-card-amount-line-height: var(--ds-line-height-title-lg);
+
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    color: var(--ds-text-primary);
+    border-radius: var(--ds-price-card-radius);
+    box-shadow: var(--ds-price-card-shadow);
+
+    .ds-price-card__body {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--ds-price-card-padding);
+      padding: var(--ds-price-card-padding);
+      background-color: var(--ds-bg-primary);
+      border: var(--ds-border-primary-1px);
+      border-block-end: none;
+      border-start-start-radius: var(--ds-price-card-radius);
+      border-start-end-radius: var(--ds-price-card-radius);
+
+      .ds-price-card__header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--ds-spacing-xs);
+
+        .ds-price-card__header__slot {
+          margin-block-end: var(--ds-spacing-xs);
+        }
+
+        .ds-price-card__header__subtitle {
+          color: var(--ds-price-card-subtitle-color);
+          font-size: var(--ds-font-size-text-sm);
+          font-weight: var(--ds-font-weight-extrabold);
+        }
+
+        .ds-price-card__header__title {
+          color: var(--ds-text-primary);
+          font-size: var(--ds-price-card-title-font-size);
+          line-height: var(--ds-price-card-title-line-height);
+          font-weight: var(--ds-font-weight-bold);
+        }
+
+        .ds-price-card__header__description {
+          color: var(--ds-text-tertiary);
+          font-size: var(--ds-font-size-text-sm);
+          font-weight: var(--ds-font-weight-medium);
+        }
+      }
+    }
+
+    .ds-price-card__footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--ds-spacing-2xs);
+      padding: var(--ds-price-card-padding);
+      text-align: center;
+      color: var(--ds-price-card-price-color);
+      background-color: var(--ds-price-card-price-background-color);
+      border: var(--ds-size-1px) solid var(--ds-price-card-price-border-color);
+      border-end-start-radius: var(--ds-price-card-radius);
+      border-end-end-radius: var(--ds-price-card-radius);
+
+      .ds-price-card__footer__amount {
+        font-size: var(--ds-price-card-amount-font-size);
+        line-height: var(--ds-price-card-amount-line-height);
+        font-weight: var(--ds-font-weight-medium);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .ds-price-card__footer__details {
+        font-size: var(--ds-font-size-text-sm);
+        font-weight: var(--ds-font-weight-bold);
+      }
+
+      .ds-price-card__footer__slot {
+        display: flex;
+        flex-direction: column;
+        align-self: stretch;
+        margin-block-start: var(--ds-spacing-md);
+      }
+    }
+  }
+
+  /* ##### FEATURED ###################### */
+  .ds-price-card--featured {
+    --ds-price-card-padding: var(--ds-spacing-5xl);
+    --ds-price-card-radius: var(--ds-radius-3xl);
+    --ds-price-card-shadow: var(--ds-box-shadow-lg);
+    --ds-price-card-title-font-size: var(--ds-font-size-title-sm);
+    --ds-price-card-title-line-height: var(--ds-line-height-title-sm);
+    --ds-price-card-amount-font-size: var(--ds-font-size-title-xl);
+    --ds-price-card-amount-line-height: var(--ds-line-height-title-xl);
+  }
+
+  /* ##### VARIANTS ###################### */
+  .ds-price-card--variant-neutral {
+    --ds-price-card-subtitle-color: var(--ds-text-secondary);
+    --ds-price-card-price-color: var(--ds-text-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-tertiary);
+    --ds-price-card-price-border-color: var(--ds-border-primary);
+  }
+
+  .ds-price-card--variant-inverse {
+    --ds-price-card-subtitle-color: var(--ds-text-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-inverse-tertiary);
+    --ds-price-card-price-border-color: var(--ds-bg-inverse-tertiary);
+  }
+
+  .ds-price-card--variant-brand {
+    --ds-price-card-subtitle-color: var(--ds-text-brand-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-brand-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-brand-solid);
+  }
+
+  .ds-price-card--variant-alt {
+    --ds-price-card-subtitle-color: var(--ds-text-alt-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-alt-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-alt-solid);
+  }
+
+  .ds-price-card--variant-green,
+  .ds-price-card--variant-success {
+    --ds-price-card-subtitle-color: var(--ds-text-green-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-green-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-green-solid);
+  }
+
+  .ds-price-card--variant-red,
+  .ds-price-card--variant-error {
+    --ds-price-card-subtitle-color: var(--ds-text-red-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-red-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-red-solid);
+  }
+
+  .ds-price-card--variant-orange,
+  .ds-price-card--variant-warning {
+    --ds-price-card-subtitle-color: var(--ds-text-orange-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-orange-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-orange-solid);
+  }
+
+  .ds-price-card--variant-blue,
+  .ds-price-card--variant-info {
+    --ds-price-card-subtitle-color: var(--ds-text-blue-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-blue-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-blue-solid);
+  }
+
+  .ds-price-card--variant-purple {
+    --ds-price-card-subtitle-color: var(--ds-text-purple-primary);
+    --ds-price-card-price-color: var(--ds-text-inverse-primary);
+    --ds-price-card-price-background-color: var(--ds-bg-purple-solid);
+    --ds-price-card-price-border-color: var(--ds-bg-purple-solid);
+  }
+}
