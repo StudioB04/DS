@@ -1,10 +1,10 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { axe } from "vitest-axe";
-import type { TimelineItem } from "./Timeline.types";
+import type { TimelineStep } from "./Timeline.types";
 import Timeline from "./Timeline";
 
-const items: TimelineItem[] = [
+const steps: TimelineStep[] = [
   { title: "Discovery", description: "Your goals." },
   { title: "Mockup", description: "Structure and design." },
   { title: "Launch" },
@@ -12,12 +12,12 @@ const items: TimelineItem[] = [
 
 describe("Timeline component", () => {
   it("should have no accessibility violations", async () => {
-    const { container } = render(<Timeline items={items} />);
+    const { container } = render(<Timeline steps={steps} />);
     expect(await axe(container, { rules: { "color-contrast": { enabled: false } } })).toHaveNoViolations();
   });
 
   it("renders with default classes", () => {
-    const { container } = render(<Timeline items={items} />);
+    const { container } = render(<Timeline steps={steps} />);
 
     expect(container.querySelector(".ds-timeline")).toHaveClass(
       "ds-timeline",
@@ -27,7 +27,7 @@ describe("Timeline component", () => {
   });
 
   it("renders an ordered list with one item per step", () => {
-    render(<Timeline items={items} />);
+    render(<Timeline steps={steps} />);
 
     const list = screen.getByRole("list");
 
@@ -36,7 +36,7 @@ describe("Timeline component", () => {
   });
 
   it("renders the title and the description of each step", () => {
-    const { container } = render(<Timeline items={items} />);
+    const { container } = render(<Timeline steps={steps} />);
 
     expect(container.querySelectorAll(".ds-timeline__title")).toHaveLength(3);
     expect(screen.getByText("Discovery")).toBeInTheDocument();
@@ -45,20 +45,20 @@ describe("Timeline component", () => {
   });
 
   it("does not render the description when omitted", () => {
-    const { container } = render(<Timeline items={[{ title: "Launch" }]} />);
+    const { container } = render(<Timeline steps={[{ title: "Launch" }]} />);
 
     expect(container.querySelector(".ds-timeline__description")).not.toBeInTheDocument();
   });
 
   it("supports markdown in the title and the description", () => {
-    const { container } = render(<Timeline items={[{ title: "**Bold** title", description: "*Italic* text" }]} />);
+    const { container } = render(<Timeline steps={[{ title: "**Bold** title", description: "*Italic* text" }]} />);
 
     expect(container.querySelector(".ds-timeline__title strong")).toHaveTextContent("Bold");
     expect(container.querySelector(".ds-timeline__description em")).toHaveTextContent("Italic");
   });
 
   it("renders an empty marker hidden from assistive technologies when there is no icon", () => {
-    const { container } = render(<Timeline items={items} />);
+    const { container } = render(<Timeline steps={steps} />);
 
     const markers = container.querySelectorAll(".ds-timeline__marker");
 
@@ -70,7 +70,7 @@ describe("Timeline component", () => {
   });
 
   it("renders the icon in the marker when provided", () => {
-    const { container } = render(<Timeline items={[{ title: "Discovery", icon: "rocket" }, { title: "Launch" }]} />);
+    const { container } = render(<Timeline steps={[{ title: "Discovery", icon: "rocket" }, { title: "Launch" }]} />);
 
     const markers = container.querySelectorAll(".ds-timeline__marker");
 
@@ -92,19 +92,19 @@ describe("Timeline component", () => {
     "info",
     "purple",
   ] as const)("applies %s variant class", (variant) => {
-    const { container } = render(<Timeline items={items} variant={variant} />);
+    const { container } = render(<Timeline steps={steps} variant={variant} />);
 
     expect(container.querySelector(".ds-timeline")).toHaveClass(`ds-timeline--variant-${variant}`);
   });
 
   it.each(["horizontal", "vertical"] as const)("applies %s orientation class", (orientation) => {
-    const { container } = render(<Timeline items={items} orientation={orientation} />);
+    const { container } = render(<Timeline steps={steps} orientation={orientation} />);
 
     expect(container.querySelector(".ds-timeline")).toHaveClass(`ds-timeline--orientation-${orientation}`);
   });
 
   it("exposes the number of steps as a custom property", () => {
-    const { container } = render(<Timeline items={items} />);
+    const { container } = render(<Timeline steps={steps} />);
 
     expect(container.querySelector<HTMLElement>(".ds-timeline")?.style.getPropertyValue("--ds-timeline-count")).toBe(
       "3",
@@ -112,7 +112,7 @@ describe("Timeline component", () => {
   });
 
   it("merges the custom style with the number of steps", () => {
-    const { container } = render(<Timeline items={items} style={{ color: "red" }} />);
+    const { container } = render(<Timeline steps={steps} style={{ color: "red" }} />);
 
     const timeline = container.querySelector<HTMLElement>(".ds-timeline");
 
@@ -121,7 +121,7 @@ describe("Timeline component", () => {
   });
 
   it("applies a custom class and forwards other attributes", () => {
-    const { container } = render(<Timeline items={items} className="custom" data-testid="timeline" id="steps" />);
+    const { container } = render(<Timeline steps={steps} className="custom" data-testid="timeline" id="steps" />);
 
     const timeline = container.querySelector(".ds-timeline");
 

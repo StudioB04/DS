@@ -40,7 +40,7 @@ export default function Block({
         <div className="ds-block__header">
           {headerIcon && (
             <div className="ds-block__header__icon">
-              <Icon size={{ sm: 12, md: 16, lg: 24 }[size] as IconProps["size"]} src={headerIcon} />
+              <Icon size={{ sm: 16, md: 20, lg: 24 }[size] as IconProps["size"]} src={headerIcon} />
             </div>
           )}
           {headerSlot && <div className="ds-block__header__slot">{headerSlot}</div>}

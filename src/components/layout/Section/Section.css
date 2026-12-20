@@ -11,16 +11,16 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: var(--ds-spacing-3xl);
+      gap: var(--ds-spacing-xl);
 
       .ds-section__inner__header {
         display: grid;
         grid-template-columns: 1fr auto;
+        grid-template-rows: auto auto 1fr;
         grid-template-areas:
           "subtitle slot"
           "title slot"
           "description slot";
-        gap: var(--ds-spacing-sm);
         block-size: min-content;
 
         .ds-section__inner__header__subtitle {
@@ -28,6 +28,10 @@
           color: var(--ds-section-subtitle-color);
           font-size: var(--ds-section-subtitle-size);
           font-weight: var(--ds-font-weight-extrabold);
+
+          & + .ds-section__inner__header__title {
+            margin-block-start: var(--ds-spacing-sm);
+          }
         }
 
         .ds-section__inner__header__title {
@@ -39,6 +43,7 @@
 
         .ds-section__inner__header__description {
           grid-area: description;
+          margin-block-start: var(--ds-spacing-sm);
           color: var(--ds-text-tertiary);
           font-size: var(--ds-section-description-size);
           font-weight: var(--ds-font-weight-medium);
@@ -46,12 +51,15 @@
 
         .ds-section__inner__header__slot {
           grid-area: slot;
+          margin-inline-start: var(--ds-spacing-sm);
           margin-block-end: var(--ds-spacing-xl);
         }
       }
 
       .ds-section__inner__body {
         display: flex;
+        flex-direction: column;
+        inline-size: 100%;
         min-block-size: 100%;
       }
     }
@@ -67,11 +75,16 @@
       .ds-section__inner__header {
         min-inline-size: 24rem;
         grid-template-columns: 1fr;
+        grid-template-rows: none;
         grid-template-areas:
           "slot"
           "subtitle"
           "title"
           "description";
+
+        .ds-section__inner__header__slot {
+          margin-inline-start: 0;
+        }
       }
     }
   }
@@ -80,7 +93,7 @@
   @container section (width <= 64rem) {
     .ds-section__inner {
       --ds-section-subtitle-size: var(--ds-font-size-text-md);
-      --ds-section-title-size: var(--ds-font-size-title-md);
+      --ds-section-title-size: var(--ds-font-size-title-sm);
       --ds-section-description-size: var(--ds-font-size-text-md);
     }
   }
@@ -88,7 +101,7 @@
   @container section (width > 64rem) {
     .ds-section__inner {
       --ds-section-subtitle-size: var(--ds-font-size-text-lg);
-      --ds-section-title-size: var(--ds-font-size-title-lg);
+      --ds-section-title-size: var(--ds-font-size-title-md);
       --ds-section-description-size: var(--ds-font-size-text-lg);
     }
   }

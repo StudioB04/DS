@@ -128,8 +128,8 @@ describe("Block component", () => {
   });
 
   it.each([
-    ["sm", "12"],
-    ["md", "16"],
+    ["sm", "16"],
+    ["md", "20"],
     ["lg", "24"],
   ] as const)("renders the icon of a %s block at %s px", (size, width) => {
     const { container } = render(<Block size={size} title="Summary" icon="star" />);

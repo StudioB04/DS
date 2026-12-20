@@ -33,10 +33,10 @@
         display: flex;
         align-items: center;
         justify-content: start;
-        padding: calc(var(--ds-block-header-gap) * 0.85);
+        padding: calc(var(--ds-block-header-gap) * 0.75);
         color: var(--ds-block-icon-color);
         background-color: var(--ds-block-icon-background-color);
-        border-radius: calc(var(--ds-block-radius) * 0.85);
+        border-radius: calc(var(--ds-block-radius) * 0.75);
         border: var(--ds-block-icon-border-color) solid var(--ds-size-1px);
         inline-size: auto;
         margin-block-end: calc(var(--ds-block-header-gap) / 2);

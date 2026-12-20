@@ -54,21 +54,23 @@ function IconGallery() {
 
   return (
     <section className="sb-unstyled sb-icon-gallery" aria-label="All icons">
-      <p role="status" className="sb-icon-gallery__status">
-        {message}
-      </p>
+      <div className="sb-icon-gallery__header" role="status">
+        <p role="status" className="sb-icon-gallery__status">
+          {message}
+        </p>
 
-      <Link href="https://lucide.dev/icons" external label="Lucide Icons" />
+        <Link href="https://lucide.dev/icons" external label="Lucide Icons" />
 
-      <input
-        type="search"
-        className="sb-icon-gallery__search"
-        aria-label="Filter icons"
-        placeholder="Filter icons"
-        autoComplete="off"
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-      />
+        <input
+          type="search"
+          className="sb-icon-gallery__search"
+          aria-label="Filter icons"
+          placeholder="Filter icons"
+          autoComplete="off"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </div>
 
       <ul className="sb-icon-gallery__grid">
         {icons.map((name) => (

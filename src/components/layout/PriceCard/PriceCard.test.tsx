@@ -7,13 +7,9 @@ import PriceCard from "./PriceCard";
 describe("PriceCard component", () => {
   it("should have no accessibility violations", async () => {
     const { container } = render(
-      <PriceCard
-        title="Basic"
-        price={2.99}
-        priceDetails="per month"
-        content={<p>Content</p>}
-        footer={<button>Go</button>}
-      />,
+      <PriceCard title="Basic" price={2.99} priceDetails="per month" footer={<button>Go</button>}>
+        <p>Content</p>
+      </PriceCard>,
     );
     expect(await axe(container, { rules: { "color-contrast": { enabled: false } } })).toHaveNoViolations();
   });
@@ -23,14 +19,15 @@ describe("PriceCard component", () => {
     const card = container.querySelector(".ds-price-card");
 
     expect(card?.tagName).toBe("ARTICLE");
-    expect(card).toHaveClass("ds-price-card", "ds-price-card--variant-brand");
+    expect(card).toHaveClass("ds-price-card", "ds-price-card--variant-neutral");
     expect(card).not.toHaveClass("ds-price-card--featured");
   });
 
-  it("renders the title as an h3 by default and in the given tag", () => {
+  it("renders the title as a strong by default and in the given tag", () => {
     const { rerender } = render(<PriceCard title="Basic" price={2.99} />);
 
-    expect(screen.getByRole("strong")).toHaveClass("ds-price-card__header__title");
+    expect(screen.getByText("Basic").tagName).toBe("STRONG");
+    expect(screen.getByText("Basic")).toHaveClass("ds-price-card__header__title");
 
     rerender(<PriceCard title="Basic" titleTag="h2" price={2.99} />);
 
@@ -53,11 +50,12 @@ describe("PriceCard component", () => {
         subtitle="Starter"
         description="To start."
         headerSlot={<span>Popular</span>}
-        content={<p>Content</p>}
         price={2.99}
         priceDetails="per month"
         footer={<button>Go</button>}
-      />,
+      >
+        <p>Content</p>
+      </PriceCard>,
     );
 
     expect(screen.getByText("Starter")).toHaveClass("ds-price-card__header__subtitle");

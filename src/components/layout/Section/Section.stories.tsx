@@ -7,8 +7,8 @@ const defaultArgs: SectionProps = {
   as: "section",
   title: "Section title",
   subtitle: "Subtitle",
-  description: "A short description of the section.",
-  variant: "neutral",
+  description: undefined, //"A short description of the section.",
+  variant: "brand",
   headerSlot: undefined,
   layout: "simple",
   children: (
@@ -35,7 +35,7 @@ export default {
     docs: {
       description: {
         component:
-          "A page section made of a header, a body and an optional footer. The header holds a `subtitle`, a `title` (rendered as an `<h2>`), a `description` and a `headerSlot` for custom content. The content goes in `children`, and `footer` is displayed below.\n\n`layout` sets how the parts are arranged: `simple` stacks them in a single column, `columns` puts the header next to the body. `variant` sets the accent color, and `as` sets the root element (`section` by default).",
+          "A page section made of a header and a body. The header holds a `subtitle`, a `title` (rendered as an `<h2>` by default, see `titleTag`), a `description` and a `headerSlot` for custom content. Only the parts that are given take up space. The content goes in `children`.\n\n`layout` sets how the parts are arranged: `simple` stacks them in a single column, `columns` puts the header next to the body when the Section is wider than 64rem. `variant` sets the accent color, and `as` sets the root element (`section` by default).",
       },
     },
   },
@@ -48,6 +48,11 @@ export default {
     title: {
       control: "text",
       description: "The title of the header, rendered as an `<h2>`.",
+    },
+    titleTag: {
+      control: "inline-radio",
+      options: ["h1", "h2", "h3", "h4", "h5", "h6"],
+      description: "The heading level of the title (`h2` by default).",
     },
     subtitle: {
       control: "text",
@@ -100,5 +105,21 @@ export const WithHeaderSlot: StoryObj<SectionProps> = {
   args: {
     ...defaultArgs,
     headerSlot: <Badge label="Header Slot" size="sm" variant="alt" />,
+  },
+};
+
+export const WithDescription: StoryObj<SectionProps> = {
+  args: {
+    ...defaultArgs,
+    description: "A short description of the section.",
+  },
+};
+
+export const Columns: StoryObj<SectionProps> = {
+  args: {
+    ...defaultArgs,
+    description: "A short description of the section.",
+    headerSlot: <Badge label="Header Slot" size="sm" variant="alt" />,
+    layout: "columns",
   },
 };

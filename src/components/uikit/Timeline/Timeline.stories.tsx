@@ -3,7 +3,7 @@ import type { TimelineProps } from "./Timeline.types";
 import Timeline from "./Timeline";
 
 const defaultArgs: TimelineProps = {
-  items: [
+  steps: [
     { title: "Lorem Ipsum", description: "Cras in nibh pharetra, laoreet nulla vitae, dictum felis." },
     { title: "Dolor Sit Amet", description: "Vivamus sagittis lacus vel augue laoreet rutrum faucibus." },
     { title: "Consectetur", description: "Donec ullamcorper nulla non metus auctor fringilla." },
@@ -22,12 +22,12 @@ export default {
     docs: {
       description: {
         component:
-          'A numbered list of steps linked by a line. With `orientation="auto"` the steps are laid out horizontally when the width of the container allows it, and vertically otherwise (container query, no JavaScript).\n\nEach item has a `title` and an optional `description` (Markdown is supported) and an optional `icon` that replaces the number.',
+          'A numbered list of steps linked by a line. With `orientation="auto"` the steps are laid out horizontally when the width of the container allows it, and vertically otherwise (container query, no JavaScript).\n\nEach step has a `title` and an optional `description` (Markdown is supported) and an optional `icon` that replaces the number.',
       },
     },
   },
   argTypes: {
-    items: {
+    steps: {
       control: "object",
       description: "The steps: `title`, optional `description` (Markdown) and optional `icon` (replaces the number).",
     },
@@ -65,8 +65,8 @@ export const Default: StoryObj<TimelineProps> = {
 export const WithIcons: StoryObj<TimelineProps> = {
   args: {
     ...defaultArgs,
-    items: defaultArgs.items.map((item, index) => ({
-      ...item,
+    steps: defaultArgs.steps.map((step, index) => ({
+      ...step,
       icon: ["message-circle", "pen-tool", "code", "circle-check", "rocket"][index],
     })),
   },

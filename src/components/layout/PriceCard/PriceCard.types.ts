@@ -10,7 +10,7 @@ export interface PriceCardProps extends Omit<HTMLAttributes<HTMLElement>, "conte
   price: number;
   currency?: string;
   priceDetails?: string;
-  content?: ReactNode;
+  children?: ReactNode;
   headerSlot?: ReactNode;
   footer?: ReactNode;
   variant?: Variant;

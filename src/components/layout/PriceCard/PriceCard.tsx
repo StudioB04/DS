@@ -13,10 +13,10 @@ export default function PriceCard({
   price,
   currency = "€",
   priceDetails,
-  content,
+  children,
   headerSlot,
   footer,
-  variant = "brand",
+  variant = "neutral",
   featured = false,
   className,
   ...restProps
@@ -46,7 +46,7 @@ export default function PriceCard({
           {description && <p className="ds-price-card__header__description">{description}</p>}
         </div>
 
-        {content && <div className="ds-price-card__content">{content}</div>}
+        {children && <div className="ds-price-card__content">{children}</div>}
       </div>
 
       <div className="ds-price-card__footer">

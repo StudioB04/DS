@@ -23,7 +23,7 @@ describe("Section component", () => {
     const section = container.querySelector(".ds-section");
 
     expect(section?.tagName).toBe("SECTION");
-    expect(section).toHaveClass("ds-section", "ds-section--layout-simple", "ds-section--variant-neutral");
+    expect(section).toHaveClass("ds-section", "ds-section--layout-simple", "ds-section--variant-brand");
     expect(screen.getByRole("heading", { level: 2, name: "Title" })).toHaveClass("ds-section__inner__header__title");
     expect(container.querySelector(".ds-section__inner__body")).toContainElement(screen.getByText("Content"));
   });

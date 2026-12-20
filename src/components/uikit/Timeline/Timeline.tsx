@@ -9,7 +9,7 @@ import Markdown from "$uikit/Markdown/Markdown";
 import "./Timeline.css";
 
 export default function Timeline({
-  items,
+  steps,
   variant = "brand",
   orientation = "auto",
   className,
@@ -24,12 +24,12 @@ export default function Timeline({
         `ds-timeline--orientation-${orientation}`,
         className,
       )}
-      style={{ ...style, "--ds-timeline-count": items.length } as CSSProperties}
+      style={{ ...style, "--ds-timeline-count": steps.length } as CSSProperties}
       {...restProps}
     >
       <div className="ds-timeline__inner">
         <ol className="ds-timeline__list">
-          {items.map(({ title, description, icon }) => (
+          {steps.map(({ title, description, icon }) => (
             <li key={title} className="ds-timeline__item">
               <span className="ds-timeline__marker" aria-hidden="true">
                 {icon && <Icon src={icon} className="ds-timeline__icon" />}

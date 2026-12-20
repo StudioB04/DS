@@ -10,7 +10,7 @@ export default function Section({
   titleTag,
   subtitle,
   description,
-  variant = "neutral",
+  variant = "brand",
   headerSlot,
   layout = "simple",
   className,
