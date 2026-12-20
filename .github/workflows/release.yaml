@@ -70,6 +70,9 @@ jobs:
       - name: Type check
         run: npx tsc --project tsconfig.eslint.json --noEmit
 
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
       - name: Tests
         run: npm run test:coverage
 
