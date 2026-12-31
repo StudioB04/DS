@@ -24,7 +24,7 @@ const preview: Preview = {
     layout: "centered",
     controls: {
       expanded: true,
-      exclude: ["children"],
+      exclude: ["children", "className"],
       matchers: {
         color: /(background|color)$/i,
         date: /Date$/i,

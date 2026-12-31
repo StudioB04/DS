@@ -5,13 +5,10 @@ const defaultArgs: MarkdownProps = {
   children: "I am a **markdown** _syntax_ with a [link](/)",
   allowHtml: false,
   allowTags: ["p", "a", "strong", "em", "h1", "h2", "h3", "h4", "ul", "ol", "li", "hr", "br", "code", "img"],
+  inline: false,
 };
 
-const renderMarkdownStory = ({ children, allowHtml, inline }: MarkdownProps) => (
-  <Markdown allowHtml={allowHtml} inline={inline}>
-    {children}
-  </Markdown>
-);
+const renderMarkdownStory = (args: MarkdownProps) => <Markdown {...args}>{args.children}</Markdown>;
 
 export default {
   title: "Components/uikit/Markdown",
@@ -28,7 +25,7 @@ export default {
     inline: {
       control: "boolean",
       description:
-        "Renders a `<span>` wrapper instead of a `<div>`, so the text can be placed inside a paragraph, a link or a button without producing invalid HTML.",
+        "Renders a `<span>` wrapper instead of a `<div>` and only the inline syntax (`**strong**`, `_em_`, `code`, links): block elements such as paragraphs, titles or lists are not generated. The text can then be placed inside a paragraph, a link or a button without producing invalid HTML.",
     },
     children: {
       control: "text",

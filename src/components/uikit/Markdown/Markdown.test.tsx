@@ -74,6 +74,15 @@ Paragraph with *emphasis* and **strong text** plus \`code\`.
     expect(container.firstElementChild).toHaveClass("ds-markdown");
   });
 
+  it("does not render block elements when inline", () => {
+    const { container } = render(
+      <Markdown inline>{"Some **bold** text\n\nAnother paragraph\n\n- first item\n- second item"}</Markdown>,
+    );
+
+    expect(container.querySelector(".ds-markdown__strong")).toHaveTextContent("bold");
+    expect(container.querySelector("p, ul, li")).toBeNull();
+  });
+
   it("does not nest a div inside a paragraph when the text contains a link", () => {
     const { container } = render(<Markdown>{"First paragraph.\n\nSee the [docs](/docs) for details."}</Markdown>);
 
