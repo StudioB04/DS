@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { ElementType } from "react";
-import { Icon, type IconProps } from "$uikit";
+import { Icon, Markdown, type IconProps } from "$uikit";
 import type { BlockProps } from "./Block.types";
 
 import "./Block.css";
@@ -44,8 +44,12 @@ export default function Block({
             </div>
           )}
           {headerSlot && <div className="ds-block__header__slot">{headerSlot}</div>}
-          {title && <Title className="ds-block__header__title">{title}</Title>}
-          {description && <p className="ds-block__header__description">{description}</p>}
+          {title && (
+            <Title className="ds-block__header__title">
+              <Markdown inline>{title}</Markdown>
+            </Title>
+          )}
+          {description && <Markdown className="ds-block__header__description">{description}</Markdown>}
         </div>
       )}
 

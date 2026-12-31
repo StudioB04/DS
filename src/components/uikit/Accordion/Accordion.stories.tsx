@@ -1,3 +1,4 @@
+import type { FC } from "react";
 import type { StoryObj } from "@storybook/react-vite";
 import type { AccordionProps } from "./Accordion.types";
 import Accordion from "./Accordion";
@@ -19,8 +20,15 @@ const defaultArgs: AccordionProps = {
 export default {
   title: "Components/uikit/Accordion",
   component: Accordion,
+  decorators: [
+    (Story: FC) => (
+      <div style={{ inlineSize: "100dvw" }}>
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
-    layout: "padded",
+    layout: "centered",
     docs: {
       description: {
         component:

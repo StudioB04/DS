@@ -1,5 +1,13 @@
 echo "###################### HUSKY ######################"
 
+echo "### CHECKING lockfiles ############################"
+for lockfile in package-lock.json .sandbox/package-lock.json; do
+  if git show ":$lockfile" 2>/dev/null | grep '"resolved"' | grep -v '"resolved": "https://registry.npmjs.org/'; then
+    echo "$lockfile: the packages above are not resolved on registry.npmjs.org (a private registry in your npm config?). Regenerate the lockfile with the public registry." >&2
+    exit 1
+  fi
+done
+
 echo "### RUNNING ESLint ################################"
 npm run build || exit 1
 

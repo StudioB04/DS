@@ -18,7 +18,7 @@ npm run prettier:fix      # Prettier (printWidth 120, double quotes, trailing co
 npx tsc --project tsconfig.eslint.json --noEmit              # type check (as CI does)
 ```
 
-Husky pre-commit runs: build → lint:fix → prettier:fix → test:coverage.
+Husky pre-commit runs: lockfile check (only registry.npmjs.org allowed in the staged lockfiles) → build → lint:fix → prettier:fix → test:coverage.
 Release: GitHub Actions → "Release" workflow (manual, patch/minor/major, dry-run option). Never bump the version by hand.
 
 ## Layout

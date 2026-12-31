@@ -22,6 +22,7 @@
           "title slot"
           "description slot";
         block-size: min-content;
+        margin-block-end: var(--ds-spacing-xl);
 
         .ds-section__inner__header__subtitle {
           grid-area: subtitle;
@@ -73,7 +74,8 @@
       gap: var(--ds-spacing-6xl);
 
       .ds-section__inner__header {
-        min-inline-size: 24rem;
+        min-inline-size: 16rem;
+        max-inline-size: 28rem;
         grid-template-columns: 1fr;
         grid-template-rows: none;
         grid-template-areas:
