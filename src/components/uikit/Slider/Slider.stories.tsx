@@ -37,8 +37,8 @@ const defaultArgs: SliderProps = {
   nextLabel: "Next slide",
   playLabel: "Start automatic slide show",
   pauseLabel: "Stop automatic slide show",
-  dotLabel: "Go to slide",
-  slideLabel: "{index} of {total}",
+  dotLabel: "Go to slide %INDEX%",
+  slideLabel: "%INDEX% of %TOTAL%",
 };
 
 export default {
@@ -49,7 +49,7 @@ export default {
     docs: {
       description: {
         component:
-          'A carousel based on CSS scroll snap. Slides are rendered in a semantic `<ul>` / `<li>` list and each one can have its own width; the slider goes to the next or previous one. The list is a size container: use `cqi` units in a slide for a width relative to the slider (`60cqi` = 60% of its width).\n\nThe slider height follows the tallest visible slide, with a transition, and is updated as soon as a scroll starts. Edges with more slides beyond them fade out (always both with `loop`) to show that the slider can be scrolled.\n\nThe list can be scrolled with a trackpad, a touch screen, a mouse drag or the keyboard: once focused, `←` / `→` go to the previous / next slide and `Home` / `End` to the first / last one. `arrows` adds previous / next buttons, `dots` adds one navigation button per slide under the slider. With `slidePerPage`, navigation goes page by page: to the first slide that is partially hidden. With `loop`, the first slide follows the last one (and vice versa) without scrolling back; without it, the arrows are disabled at both ends. Right-to-left layouts (`dir="rtl"`) are supported.\n\n`autoPlay` (a delay in ms) adds a play / pause button and a progress bar.\n\nIt follows the [W3C carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/): `aria-label` is required to name the carousel; each slide is named with its position (`slideLabel`); the rotation button is the first focusable element; rotation pauses while the carousel is hovered and stops when keyboard focus enters it, until the user restarts it; the current slide is announced politely only when not rotating. With `dots`, the dots are a single focusable tab list (`aria-activedescendant` points to the selected dot): `←` / `→` go to the previous / next slide, `Home` / `End` to the first / last one; the slides are tab panels. Use the `*Label` props to translate the accessible labels.\n\nCustom properties: `--ds-slider-gap` sets the space between slides, `--ds-slider-fade-size` the width of the edge fade.',
+          'A carousel based on CSS scroll snap. Slides are rendered in a semantic `<ul>` / `<li>` list and each one can have its own width; the slider goes to the next or previous one. The list is a size container: use `cqi` units in a slide for a width relative to the slider (`60cqi` = 60% of its width).\n\nThe slider height follows the tallest visible slide, with a transition, and is updated as soon as a scroll starts. Edges with more slides beyond them fade out (always both with `loop`) to show that the slider can be scrolled.\n\nThe list can be scrolled with a trackpad, a touch screen, a mouse drag or the keyboard: once focused, `←` / `→` go to the previous / next slide and `Home` / `End` to the first / last one. `arrows` adds previous / next buttons, `dots` adds one navigation button per slide under the slider. With `slidePerPage`, navigation goes page by page: to the first slide that is partially hidden. With `loop`, the first slide follows the last one (and vice versa) without scrolling back; without it, the arrows are disabled at both ends. Right-to-left layouts (`dir="rtl"`) are supported.\n\n`autoPlay` (a delay in ms) adds a play / pause button and a progress bar.\n\nIt follows the [W3C carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/): `aria-label` is required to name the carousel; each slide is named with its position (`slideLabel`) and each dot with the position of its slide (`dotLabel`); the rotation button is the first focusable element; rotation pauses while the carousel is hovered and stops when keyboard focus enters it, until the user restarts it; the current slide is announced politely only when not rotating. With `dots`, the dots are a single focusable tab list (`aria-activedescendant` points to the selected dot): `←` / `→` go to the previous / next slide, `Home` / `End` to the first / last one; the slides are tab panels. Use the `*Label` props to translate the accessible labels: `dotLabel` and `slideLabel` accept the `%INDEX%` and `%TOTAL%` placeholders (`%TOTAL%` is only available in `slideLabel`), so the number can be placed wherever the language needs it.\n\nCustom properties: `--ds-slider-gap` sets the space between slides, `--ds-slider-fade-size` the width of the edge fade.',
       },
     },
   },
@@ -85,11 +85,15 @@ export default {
     nextLabel: { control: "text", description: "Accessible label of the next button." },
     playLabel: { control: "text", description: "Accessible label of the rotation button when stopped." },
     pauseLabel: { control: "text", description: "Accessible label of the rotation button when rotating." },
-    dotLabel: { control: "text", description: "Accessible label of each dot." },
+    dotLabel: {
+      control: "text",
+      description:
+        "Accessible label of each dot. `%INDEX%` is replaced by the position of the slide (`Go to slide %INDEX%` gives `Go to slide 2`).",
+    },
     slideLabel: {
       control: "text",
       description:
-        "Accessible label of each slide, also announced when the current slide changes. `{index}` and `{total}` are replaced by the slide position and the number of slides.",
+        "Accessible label of each slide, also announced when the current slide changes. `%INDEX%` and `%TOTAL%` are replaced by the slide position and the number of slides (`%INDEX% of %TOTAL%` gives `2 of 5`).",
     },
   },
 };

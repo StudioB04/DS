@@ -33,8 +33,8 @@ export default function Slider({
   nextLabel = "Next slide",
   playLabel = "Start automatic slide show",
   pauseLabel = "Stop automatic slide show",
-  dotLabel = "Go to slide",
-  slideLabel = "{index} of {total}",
+  dotLabel = "Go to slide %INDEX%",
+  slideLabel = "%INDEX% of %TOTAL%",
   className,
   style,
   ...restProps
@@ -281,7 +281,8 @@ export default function Slider({
 
   const slideId = (i: number) => `${id}-slide-${i}`;
   const dotId = (i: number) => `${id}-dot-${i}`;
-  const getSlideLabel = (i: number) => slideLabel.replace("{index}", String(i + 1)).replace("{total}", String(total));
+  const getDotLabel = (i: number) => dotLabel.replace("%INDEX%", String(i + 1));
+  const getSlideLabel = (i: number) => slideLabel.replace("%INDEX%", String(i + 1)).replace("%TOTAL%", String(total));
 
   const renderClones = () =>
     Children.map(items, (item) => (
@@ -409,7 +410,7 @@ export default function Slider({
                 type="button"
                 role="tab"
                 className="ds-slider__dot"
-                aria-label={dotLabel}
+                aria-label={getDotLabel(i)}
                 aria-selected={i === index}
                 aria-controls={slideId(i)}
                 tabIndex={-1}

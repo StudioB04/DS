@@ -114,6 +114,15 @@ describe("Slider component", () => {
       expect(slides[3]).toHaveAccessibleName("4 of 4");
     });
 
+    it("replaces the placeholders of a custom slide label", () => {
+      render(<Slider aria-label="Carousel" items={items} slideLabel="Slide %INDEX% / %TOTAL%" />);
+      const slides = screen.getAllByRole("group");
+
+      expect(slides[0]).toHaveAccessibleName("Slide 1 / 4");
+      expect(slides[3]).toHaveAccessibleName("Slide 4 / 4");
+      expect(getStatus()).toHaveTextContent("Slide 1 / 4");
+    });
+
     it("politely announces the current slide when not rotating", () => {
       render(<Slider aria-label="Carousel" items={items} />);
       mockLayout();
@@ -257,6 +266,14 @@ describe("Slider component", () => {
       expect(tabs[1]).toHaveAttribute("aria-selected", "false");
       expect(tabs[0]).toHaveAttribute("aria-controls", panels[0].id);
       expect(panels[0]).toHaveAttribute("aria-roledescription", "slide");
+    });
+
+    it("names each tab with the position of its slide", () => {
+      render(<Slider aria-label="Carousel" items={items} dots />);
+      const tabs = screen.getAllByRole("tab");
+
+      expect(tabs[0]).toHaveAccessibleName("Go to slide 1");
+      expect(tabs[3]).toHaveAccessibleName("Go to slide 4");
     });
 
     it("goes to the slide of the clicked tab and selects it", async () => {
@@ -786,14 +803,17 @@ describe("Slider component", () => {
           prevLabel="Précédent"
           nextLabel="Suivant"
           pauseLabel="Arrêter le défilement"
-          dotLabel="Aller à la diapositive"
+          dotLabel="Aller à la diapositive %INDEX%"
         />,
       );
 
       expect(screen.getByTitle("Précédent")).toBeInTheDocument();
       expect(screen.getByTitle("Suivant")).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Arrêter le défilement" })).toBeInTheDocument();
-      screen.getAllByRole("tab").forEach((tab) => expect(tab).toHaveAccessibleName("Aller à la diapositive"));
+      const tabs = screen.getAllByRole("tab");
+
+      expect(tabs[0]).toHaveAccessibleName("Aller à la diapositive 1");
+      expect(tabs[2]).toHaveAccessibleName("Aller à la diapositive 3");
     });
 
     it("uses the custom play label once stopped", async () => {
