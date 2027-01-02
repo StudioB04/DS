@@ -3,6 +3,7 @@ import type { HTMLAttributes, ReactNode } from "react";
 export interface SliderProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "aria-label"> {
   "aria-label": string;
   items: ReactNode[];
+  gap?: string;
   arrows?: boolean;
   dots?: boolean;
   autoPlay?: number;

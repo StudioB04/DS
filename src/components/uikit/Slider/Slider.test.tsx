@@ -136,6 +136,22 @@ describe("Slider component", () => {
       expect(status).toHaveTextContent("2 of 4");
     });
 
+    it("sets the gap between slides, with a default value", () => {
+      const { rerender } = render(<Slider aria-label="Carousel" items={items} />);
+
+      expect(getCarousel().style.getPropertyValue("--ds-slider-gap")).toBe("var(--ds-spacing-xl)");
+
+      rerender(<Slider aria-label="Carousel" items={items} gap="2rem" />);
+
+      expect(getCarousel().style.getPropertyValue("--ds-slider-gap")).toBe("2rem");
+    });
+
+    it("lets the style prop override the gap", () => {
+      render(<Slider aria-label="Carousel" items={items} gap="2rem" style={{ "--ds-slider-gap": "4px" } as object} />);
+
+      expect(getCarousel().style.getPropertyValue("--ds-slider-gap")).toBe("4px");
+    });
+
     it("forwards native attributes, className and style", () => {
       render(
         <Slider aria-label="Carousel" items={items} id="slider" className="custom" style={{ marginTop: "8px" }} />,
@@ -323,6 +339,122 @@ describe("Slider component", () => {
 
       fireEvent.keyDown(screen.getByRole("tablist"), { key: "Enter" });
       expect(scrollTo).not.toHaveBeenCalled();
+    });
+  });
+
+  describe("dots with slidePerPage", () => {
+    const sixItems = [...items, <p key="five">Five</p>, <p key="six">Six</p>];
+
+    const stubResizeObserver = () => {
+      let onResize = () => {};
+      vi.stubGlobal(
+        "ResizeObserver",
+        class {
+          constructor(callback: () => void) {
+            onResize = callback;
+          }
+          observe = vi.fn();
+          disconnect = vi.fn();
+        },
+      );
+
+      return () => act(onResize);
+    };
+
+    afterEach(() => vi.unstubAllGlobals());
+
+    it("renders one tab per page instead of one per slide", () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots slidePerPage />);
+      mockLayout();
+      resize();
+      const tabs = screen.getAllByRole("tab");
+      const panels = screen.getAllByRole("tabpanel");
+
+      expect(tabs).toHaveLength(3);
+      expect(tabs[0]).toHaveAccessibleName("Go to slide 1");
+      expect(tabs[2]).toHaveAccessibleName("Go to slide 3");
+      expect(tabs[1]).toHaveAttribute("aria-controls", panels[2].id);
+      expect(tabs[2]).toHaveAttribute("aria-controls", panels[4].id);
+    });
+
+    it("keeps one tab per slide without slidePerPage", () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots />);
+      mockLayout();
+      resize();
+
+      expect(screen.getAllByRole("tab")).toHaveLength(6);
+    });
+
+    it("goes to the first slide of the page of the clicked tab", async () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots slidePerPage />);
+      const scrollTo = mockLayout();
+      resize();
+      const tabs = screen.getAllByRole("tab");
+
+      await userEvent.click(tabs[1]);
+
+      expect(scrollTo).toHaveBeenLastCalledWith({ left: 200 });
+      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+      expect(screen.getByRole("tablist")).toHaveAttribute("aria-activedescendant", tabs[1].id);
+    });
+
+    it("selects the last page when the list is scrolled to the end", async () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots slidePerPage />);
+      mockLayout();
+      resize();
+      const tabs = screen.getAllByRole("tab");
+
+      await userEvent.click(tabs[2]);
+
+      expect(tabs[2]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[1]).toHaveAttribute("aria-selected", "false");
+    });
+
+    it("follows the arrows page by page", async () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots slidePerPage />);
+      mockLayout();
+      resize();
+      const tabs = screen.getAllByRole("tab");
+
+      await userEvent.click(screen.getByTitle("Next slide"));
+
+      expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+      expect(tabs[0]).toHaveAttribute("aria-selected", "false");
+    });
+
+    it("recomputes the pages when the slider is resized", () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots slidePerPage />);
+      mockLayout();
+      resize();
+      resize();
+
+      expect(screen.getAllByRole("tab")).toHaveLength(3);
+
+      mockLayout(100, 400);
+      resize();
+
+      expect(screen.getAllByRole("tab")).toHaveLength(2);
+    });
+
+    it("counts the pages of a single set of slides when looping", () => {
+      const resize = stubResizeObserver();
+      render(<Slider aria-label="Carousel" items={sixItems} dots slidePerPage loop />);
+      mockLayout();
+      resize();
+
+      expect(screen.getAllByRole("tab")).toHaveLength(3);
+    });
+
+    it("renders no tab without slides", () => {
+      render(<Slider aria-label="Carousel" items={[]} dots slidePerPage />);
+
+      expect(screen.queryByRole("tab")).not.toBeInTheDocument();
     });
   });
 

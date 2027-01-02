@@ -1,6 +1,6 @@
 @layer theme {
   .ds-slider {
-    --ds-slider-gap: var(--ds-spacing-xl);
+    /* --ds-slider-gap: var(--ds-spacing-xl); */
     --ds-slider-fade-size: 1.6rem;
     --ds-slider-direction: to right;
 
@@ -98,8 +98,8 @@
       translate: 0 -50%;
 
       &[aria-disabled="true"] {
-        cursor: not-allowed;
-        opacity: 0.4;
+        visibility: hidden;
+        opacity: 0;
       }
 
       &:dir(rtl) .ds-icon {

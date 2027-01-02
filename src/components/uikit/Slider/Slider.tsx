@@ -24,6 +24,7 @@ const scrollTrackTo = (track: HTMLElement, position: number, behavior?: ScrollBe
 
 export default function Slider({
   items,
+  gap = "var(--ds-spacing-xl)",
   arrows = true,
   dots = false,
   autoPlay = 0,
@@ -59,6 +60,7 @@ export default function Slider({
   const [ignoreHover, setIgnoreHover] = useState(false);
   const [cycle, setCycle] = useState(0);
   const [height, setHeight] = useState<number>();
+  const [pageStarts, setPageStarts] = useState<number[]>();
 
   const isRotating = hasAutoPlay && isPlaying && (!isHovered || ignoreHover);
 
@@ -102,6 +104,30 @@ export default function Slider({
     setHeight(heights.length > 0 ? Math.max(...heights) : undefined);
   };
 
+  const getPageStarts = () => {
+    const { clientWidth, scrollWidth } = getTrack();
+    const slides = getSlides();
+    const starts = [0];
+
+    for (;;) {
+      const current = starts[starts.length - 1];
+      const position = Math.min(startOf(slides[offset + current]), scrollWidth - clientWidth);
+      const ahead =
+        slides.findIndex((slide) => startOf(slide) + slide.offsetWidth > position + clientWidth + 1) - offset;
+      const target = Math.max(ahead, current + 1);
+
+      if (position + clientWidth >= scrollWidth - 1 || target >= total) return starts;
+      starts.push(target);
+    }
+  };
+
+  const syncPages = () => {
+    if (!slidePerPage || !dots) return;
+
+    const starts = total > 0 ? getPageStarts() : [];
+    setPageStarts((previous) => (previous?.join() === starts.join() ? previous : starts));
+  };
+
   const update = () => {
     const { clientWidth, scrollWidth } = getTrack();
     const position = getPosition();
@@ -133,6 +159,13 @@ export default function Slider({
   updateRef.current = update;
   const handleScroll = useCallback(() => updateRef.current(), []);
 
+  const syncPagesRef = useRef(syncPages);
+  syncPagesRef.current = syncPages;
+  const handleResize = useCallback(() => {
+    handleScroll();
+    syncPagesRef.current();
+  }, [handleScroll]);
+
   useEffect(() => {
     const track = trackRef.current as HTMLUListElement;
     const firstSlide = track.children[offset] as HTMLElement | undefined;
@@ -140,6 +173,8 @@ export default function Slider({
     if (loop && firstSlide) scrollTrackTo(track, getSlideStart(track, firstSlide), "instant");
     handleScroll();
   }, [loop, offset, handleScroll]);
+
+  useEffect(() => syncPagesRef.current(), [slidePerPage, dots, total, loop]);
 
   useEffect(
     () => () => {
@@ -153,12 +188,12 @@ export default function Slider({
     if (typeof ResizeObserver === "undefined") return;
 
     const track = trackRef.current as HTMLUListElement;
-    const observer = new ResizeObserver(handleScroll);
+    const observer = new ResizeObserver(handleResize);
     observer.observe(track);
     Array.from(track.children).forEach((slide) => observer.observe(slide.firstElementChild as Element));
 
     return () => observer.disconnect();
-  }, [total, loop, handleScroll]);
+  }, [total, loop, handleResize]);
 
   const goTo = (target: number) => {
     const slide = getSlides()[target];
@@ -281,6 +316,8 @@ export default function Slider({
 
   const slideId = (i: number) => `${id}-slide-${i}`;
   const dotId = (i: number) => `${id}-dot-${i}`;
+  const pages = slidePerPage && pageStarts ? pageStarts : Array.from({ length: total }, (_, i) => i);
+  const currentPage = pages.reduce((page, start, i) => (start <= index ? i : page), 0);
   const getDotLabel = (i: number) => dotLabel.replace("%INDEX%", String(i + 1));
   const getSlideLabel = (i: number) => slideLabel.replace("%INDEX%", String(i + 1)).replace("%TOTAL%", String(total));
 
@@ -301,7 +338,7 @@ export default function Slider({
         (loop || !atEnd) && "ds-slider--fade-end",
         className,
       )}
-      style={{ "--ds-slider-delay": `${autoPlay}ms`, ...style } as CSSProperties}
+      style={{ "--ds-slider-delay": `${autoPlay}ms`, "--ds-slider-gap": gap, ...style } as CSSProperties}
       {...restProps}
     >
       <div
@@ -400,21 +437,22 @@ export default function Slider({
           <div
             role="tablist"
             tabIndex={0}
-            aria-activedescendant={dotId(index)}
+            aria-activedescendant={dotId(currentPage)}
             className="ds-slider__dots"
             onKeyDown={handleKeyDown}
           >
-            {Children.map(items, (_item, i) => (
+            {pages.map((start, i) => (
               <button
+                key={start}
                 id={dotId(i)}
                 type="button"
                 role="tab"
                 className="ds-slider__dot"
                 aria-label={getDotLabel(i)}
-                aria-selected={i === index}
-                aria-controls={slideId(i)}
+                aria-selected={i === currentPage}
+                aria-controls={slideId(start)}
                 tabIndex={-1}
-                onClick={() => goTo(offset + i)}
+                onClick={() => goTo(offset + start)}
               />
             ))}
           </div>

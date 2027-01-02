@@ -72,7 +72,7 @@
     }
 
     .ds-accordion__content {
-      padding-block: 0 var(--ds-accordion-padding-block);
+      padding-block: var(--ds-accordion-padding-block);
       padding-inline: var(--ds-accordion-padding-inline);
       font-size: var(--ds-accordion-content-font-size);
       color: var(--ds-text-secondary);

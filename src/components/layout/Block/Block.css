@@ -94,7 +94,7 @@
   .ds-block--size-lg {
     --ds-block-padding: var(--ds-spacing-4xl);
     --ds-block-radius: var(--ds-radius-2xl);
-    --ds-block-shadow: var(sm);
+    --ds-block-shadow: var(--ds-box-shadow-sm);
     --ds-block-header-gap: var(--ds-spacing-xl);
     --ds-block-header-title-font-size: var(--ds-font-size-title-md);
   }
